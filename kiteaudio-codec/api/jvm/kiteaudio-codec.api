@@ -400,6 +400,29 @@ public final class io/github/yuroyami/kiteaudio/codec/LoudnessMeter$Companion {
 	public final fun albumReplayGain (Ljava/util/List;)Ljava/util/List;
 }
 
+public final class io/github/yuroyami/kiteaudio/codec/OpusPacketDecoder {
+	public fun <init> ()V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun conceal (I[F)I
+	public final fun decode ([BII[F)I
+	public final fun reset ()V
+}
+
+public final class io/github/yuroyami/kiteaudio/codec/OpusPacketEncoder {
+	public static final field Companion Lio/github/yuroyami/kiteaudio/codec/OpusPacketEncoder$Companion;
+	public static final field MAX_PACKET_BYTES I
+	public fun <init> ()V
+	public fun <init> (IIIIZ)V
+	public synthetic fun <init> (IIIIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun encode ([FI[B)I
+	public final fun getChannels ()I
+	public final fun getFrameSamples ()I
+}
+
+public final class io/github/yuroyami/kiteaudio/codec/OpusPacketEncoder$Companion {
+}
+
 public final class io/github/yuroyami/kiteaudio/codec/Pcm {
 	public static final field INSTANCE Lio/github/yuroyami/kiteaudio/codec/Pcm;
 	public final fun applyChannelGains ([FI[F)[F

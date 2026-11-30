@@ -710,6 +710,30 @@ final class io.github.yuroyami.kiteaudio.codec/LoudnessMeter { // io.github.yuro
     }
 }
 
+final class io.github.yuroyami.kiteaudio.codec/OpusPacketDecoder { // io.github.yuroyami.kiteaudio.codec/OpusPacketDecoder|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ...) // io.github.yuroyami.kiteaudio.codec/OpusPacketDecoder.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final fun conceal(kotlin/Int, kotlin/FloatArray): kotlin/Int // io.github.yuroyami.kiteaudio.codec/OpusPacketDecoder.conceal|conceal(kotlin.Int;kotlin.FloatArray){}[0]
+    final fun decode(kotlin/ByteArray, kotlin/Int, kotlin/Int, kotlin/FloatArray): kotlin/Int // io.github.yuroyami.kiteaudio.codec/OpusPacketDecoder.decode|decode(kotlin.ByteArray;kotlin.Int;kotlin.Int;kotlin.FloatArray){}[0]
+    final fun reset() // io.github.yuroyami.kiteaudio.codec/OpusPacketDecoder.reset|reset(){}[0]
+}
+
+final class io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder { // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Boolean = ...) // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean){}[0]
+
+    final val channels // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.channels|{}channels[0]
+        final fun <get-channels>(): kotlin/Int // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.channels.<get-channels>|<get-channels>(){}[0]
+    final val frameSamples // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.frameSamples|{}frameSamples[0]
+        final fun <get-frameSamples>(): kotlin/Int // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.frameSamples.<get-frameSamples>|<get-frameSamples>(){}[0]
+
+    final fun encode(kotlin/FloatArray, kotlin/Int, kotlin/ByteArray): kotlin/Int // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.encode|encode(kotlin.FloatArray;kotlin.Int;kotlin.ByteArray){}[0]
+
+    final object Companion { // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.Companion|null[0]
+        final const val MAX_PACKET_BYTES // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.Companion.MAX_PACKET_BYTES|{}MAX_PACKET_BYTES[0]
+            final fun <get-MAX_PACKET_BYTES>(): kotlin/Int // io.github.yuroyami.kiteaudio.codec/OpusPacketEncoder.Companion.MAX_PACKET_BYTES.<get-MAX_PACKET_BYTES>|<get-MAX_PACKET_BYTES>(){}[0]
+    }
+}
+
 final class io.github.yuroyami.kiteaudio.codec/Resampler { // io.github.yuroyami.kiteaudio.codec/Resampler|null[0]
     constructor <init>(kotlin/Int, kotlin/Int, kotlin/Int, io.github.yuroyami.kiteaudio.codec/ResampleQuality = ...) // io.github.yuroyami.kiteaudio.codec/Resampler.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;io.github.yuroyami.kiteaudio.codec.ResampleQuality){}[0]
 

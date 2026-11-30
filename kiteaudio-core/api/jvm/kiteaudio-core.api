@@ -64,6 +64,9 @@ public final class io/github/yuroyami/kiteaudio/core/ChannelLayout$Companion {
 	public final fun unknown (I)Lio/github/yuroyami/kiteaudio/core/ChannelLayout;
 }
 
+public abstract interface annotation class io/github/yuroyami/kiteaudio/core/ExperimentalKiteAudioApi : java/lang/annotation/Annotation {
+}
+
 public abstract interface class io/github/yuroyami/kiteaudio/core/PcmSource {
 	public abstract fun getFormat ()Lio/github/yuroyami/kiteaudio/core/AudioFormat;
 	public abstract fun getFrameCount ()Ljava/lang/Long;

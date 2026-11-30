@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.yuroyami:kiteaudio-core>
+open annotation class io.github.yuroyami.kiteaudio.core/ExperimentalKiteAudioApi : kotlin/Annotation { // io.github.yuroyami.kiteaudio.core/ExperimentalKiteAudioApi|null[0]
+    constructor <init>() // io.github.yuroyami.kiteaudio.core/ExperimentalKiteAudioApi.<init>|<init>(){}[0]
+}
+
 final enum class io.github.yuroyami.kiteaudio.core/AudioChannel : kotlin/Enum<io.github.yuroyami.kiteaudio.core/AudioChannel> { // io.github.yuroyami.kiteaudio.core/AudioChannel|null[0]
     enum entry BACK_CENTER // io.github.yuroyami.kiteaudio.core/AudioChannel.BACK_CENTER|null[0]
     enum entry BACK_LEFT // io.github.yuroyami.kiteaudio.core/AudioChannel.BACK_LEFT|null[0]

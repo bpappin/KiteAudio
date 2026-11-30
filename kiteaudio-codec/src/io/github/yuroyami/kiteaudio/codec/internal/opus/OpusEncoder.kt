@@ -30,8 +30,12 @@ internal class OpusEncoder(
     val frameSize: Int = 960,
     /** Whether variable bit rate stays within a buffer of one frame. */
     constrainedVbr: Boolean = true,
+    /** Analysis effort, 0 to 10, as libopus's complexity. */
+    complexity: Int = 10,
+    /** The most bytes a packet may take, table-of-contents byte included. */
+    private val maxPacketBytes: Int = MAX_PACKET,
 ) {
-    private val celt = CeltEncoder(channels, complexity = 10)
+    private val celt = CeltEncoder(channels, complexity = complexity)
     private val hpMem = FloatArray(4)
     private val buffer = FloatArray(frameSize * channels)
 
@@ -46,6 +50,8 @@ internal class OpusEncoder(
         require(frameSize == 120 || frameSize == 240 || frameSize == 480 || frameSize == 960) {
             "CELT frames are 120, 240, 480 or 960 samples, not $frameSize"
         }
+        require(complexity in 0..10) { "the Opus complexity is 0 to 10, not $complexity" }
+        require(maxPacketBytes in 3..MAX_PACKET) { "a packet is capped at 3 to $MAX_PACKET bytes, not $maxPacketBytes" }
         celt.vbr = vbr
         celt.constrainedVbr = constrainedVbr
         celt.lsbDepth = 24
@@ -55,7 +61,7 @@ internal class OpusEncoder(
         } else {
             // Twelve times the frame rate keeps the division exact.
             val frameRate12 = 12 * 48_000 / frameSize
-            cbrBytes = minOf((12 * bitrate / 8 + frameRate12 / 2) / frameRate12, MAX_PACKET)
+            cbrBytes = minOf((12 * bitrate / 8 + frameRate12 / 2) / frameRate12, maxPacketBytes)
             celt.bitrate = CeltEncoder.BITRATE_MAX
         }
     }
@@ -78,7 +84,7 @@ internal class OpusEncoder(
     /**
      * Codes one frame of [frameSize] samples per channel from [pcm] at
      * [pcmOffset], interleaved and scaled to plus or minus one, into [out],
-     * which must hold [MAX_PACKET] bytes. Returns the packet's length.
+     * which must hold [maxPacketBytes] bytes. Returns the packet's length.
      */
     fun encode(pcm: FloatArray, pcmOffset: Int, out: ByteArray): Int {
         dcReject(pcm, pcmOffset)
@@ -89,7 +95,7 @@ internal class OpusEncoder(
             buffer.fill(0f)
             hpMem.fill(0f)
         }
-        val maxBytes = if (vbr) MAX_PACKET else maxOf(1, cbrBytes)
+        val maxBytes = if (vbr) maxPacketBytes else maxOf(1, cbrBytes)
         val payload = ByteArray(maxBytes - 1)
         val length = celt.encode(buffer, frameSize, payload, maxBytes - 1)
         out[0] = toc.toByte()
