@@ -1,6 +1,6 @@
 name: MIDI, synth and output CI
 
-# The MIDI, synth and output modules have their own workflow. A change that touches
+# The MIDI, synth, output and input modules have their own workflow. A change that touches
 # only the codec modules does not start it. See ci.yml and docs.yml.
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - 'kiteaudio-midi-coremidi/**'
       - 'kiteaudio-synth/**'
       - 'kiteaudio-output/**'
+      - 'kiteaudio-input/**'
       - 'kiteaudio-core/**'
       - 'kotlin'
       - 'kotlin.bat'
@@ -28,6 +29,7 @@ on:
       - 'kiteaudio-midi-coremidi/**'
       - 'kiteaudio-synth/**'
       - 'kiteaudio-output/**'
+      - 'kiteaudio-input/**'
       - 'kiteaudio-core/**'
       - 'kotlin'
       - 'kotlin.bat'
@@ -51,8 +53,8 @@ env:
   KOTLIN_CLI_NO_WELCOME_BANNER: 1
 
 jobs:
-  # The JVM tests cover the common code of all five modules. The device tests of
-  # the MIDI and output modules report themselves as skipped on a runner that has no device.
+  # The JVM tests cover the common code of all six modules. The device tests of
+  # the MIDI, output and input modules report themselves as skipped on a runner that has no device.
   jvm:
     name: JVM tests, API check and Android build
     runs-on: ubuntu-latest
@@ -69,11 +71,11 @@ jobs:
           restore-keys: kotlin-toolchain-${{ runner.os }}-
 
       - name: JVM tests
-        run: ./kotlin test -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -m kiteaudio-synth -m kiteaudio-output -p jvm
+        run: ./kotlin test -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -m kiteaudio-synth -m kiteaudio-output -m kiteaudio-input -p jvm
 
       - name: Public API check
         if: ${{ !cancelled() }}
-        run: ./kotlin check abi -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -m kiteaudio-synth -m kiteaudio-output
+        run: ./kotlin check abi -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -m kiteaudio-synth -m kiteaudio-output -m kiteaudio-input
 
       # One documentation sample plays a decoded file through the output module.
       - name: Documentation samples
@@ -87,12 +89,13 @@ jobs:
 
       - name: Android build
         if: ${{ !cancelled() }}
-        run: ./kotlin build -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output -p android
+        run: ./kotlin build -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output -m kiteaudio-input -p android
 
-      # These tests run on the runner's JVM. They drive the Android output with a fake track.
-      - name: Android output tests
+      # These tests run on the runner's JVM. They drive the Android output with a fake track
+      # and the Android input with a fake record.
+      - name: Android output and input tests
         if: ${{ !cancelled() }}
-        run: ./kotlin test -m kiteaudio-output -p android
+        run: ./kotlin test -m kiteaudio-output -m kiteaudio-input -p android
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: ${{ !cancelled() }}
@@ -133,6 +136,10 @@ jobs:
           for platform in iosArm64 iosSimulatorArm64 iosX64 macosArm64; do
             ./kotlin build -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output -p "$platform"
           done
+          # The input module builds for two iOS platforms only.
+          for platform in iosArm64 iosSimulatorArm64; do
+            ./kotlin build -m kiteaudio-input -p "$platform"
+          done
 
       # The output module does not build for wasmWasi.
       - name: Build the web klibs
@@ -151,7 +158,7 @@ jobs:
 
       - name: Public klib API check
         if: ${{ !cancelled() }}
-        run: ./kotlin check klibAbi -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output
+        run: ./kotlin check klibAbi -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output -m kiteaudio-input
 
       # One module per call. The toolchain starts one Kotlin/Native compiler
       # process of 3 GB per task with no limit, and the runner has 7 GB.

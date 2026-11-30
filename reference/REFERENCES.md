@@ -5,7 +5,8 @@ What KiteAudio was written from, and what it may be written from next.
 Most of this file covers the codec, `kiteaudio-codec`. `AudioKodec` is the
 name of its API object. The other modules have their own sections:
 [Core module](#core-module), [MIDI modules](#midi-modules),
-[Synth module](#synth-module) and [Output module](#output-module). The rules
+[Synth module](#synth-module), [Output module](#output-module) and
+[Input module](#input-module). The rules
 below apply to every module.
 
 Nothing listed here is redistributed. Specifications are read; implementations
@@ -1363,6 +1364,26 @@ The code names KitePlayer and no other implementation. The projects in
 [Never opened](#never-opened) stay unopened. For audio output that includes
 OpenJDK, alsa-lib, PulseAudio, JACK2 and JUCE.
 
+## Input module
+
+`kiteaudio-input` records the microphone through the platform's audio input.
+It was written in this repository in November 2026, with `kiteaudio-output`
+as the model for its API and its worker threads.
+
+| Subject | Specification | What the code states |
+|---|---|---|
+| JVM | Java SE 21 [javax.sound.sampled](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/sound/sampled/package-summary.html) API, `TargetDataLine` | Public API only |
+| Android | [AudioRecord](https://developer.android.com/reference/android/media/AudioRecord) and [android.media.audiofx](https://developer.android.com/reference/android/media/audiofx/package-summary) API reference | Public platform API only |
+| iOS | Apple [AVAudioEngine](https://developer.apple.com/documentation/avfaudio/avaudioengine), [AVAudioConverter](https://developer.apple.com/documentation/avfaudio/avaudioconverter) and [AVAudioSession](https://developer.apple.com/documentation/avfaudio/avaudiosession) documentation | Public platform API only |
+| Signed 16-bit PCM to float | None | Divide by 32768. No source stated |
+
+No program runs as an oracle. The JVM and Android tests run each backend
+against a stand-in for the platform API, and one JVM test records from the
+machine's own microphone. No test runs the iOS backend.
+
+The code names no other implementation. The projects in
+[Never opened](#never-opened) stay unopened.
+
 ## Never opened
 
 These are copyleft or otherwise incompatible with an Apache-2.0 release. The
@@ -1373,7 +1394,7 @@ FDK-AAC, liba52, libdca, libebml, libmatroska, mkvtoolnix, taglib, mutagen,
 jaudiotagger, JLayer, FluidSynth, libopenmpt, the sox source tree, spandsp,
 and the ITU-T Software Tool Library.
 
-For the MIDI, synth and output modules, these also stay unopened. Each
+For the MIDI, synth, output and input modules, these also stay unopened. Each
 license comes from the project's own license file or official page, read on
 25 November 2026:
 
