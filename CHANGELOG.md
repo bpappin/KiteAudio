@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `kiteaudio-codec` has an experimental Opus packet API. `OpusPacketEncoder` and `OpusPacketDecoder` encode and decode single Opus packets with no container, for sound that travels over a network in real time. The encoder takes a complexity from 0 to 10, and the decoder hides lost packets.
+- `kiteaudio-input` is a new experimental module. It records the default microphone as mono Float32 PCM at 48 kHz, in frames of a fixed size, on the JVM, Android and iOS. Both additions need `@OptIn(ExperimentalKiteAudioApi::class)`, and their API can change in any release.
+
 ## 0.3.0 - 2026-11-27
 
 The first release of KiteAudio. KiteAudio holds the codec, MIDI, synth and output
