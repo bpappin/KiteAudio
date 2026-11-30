@@ -1,0 +1,118 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.yuroyami:kiteaudio-input>
+final enum class io.github.yuroyami.kiteaudio.input/AudioInputSource : kotlin/Enum<io.github.yuroyami.kiteaudio.input/AudioInputSource> { // io.github.yuroyami.kiteaudio.input/AudioInputSource|null[0]
+    enum entry Raw // io.github.yuroyami.kiteaudio.input/AudioInputSource.Raw|null[0]
+    enum entry Voice // io.github.yuroyami.kiteaudio.input/AudioInputSource.Voice|null[0]
+
+    final val entries // io.github.yuroyami.kiteaudio.input/AudioInputSource.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.yuroyami.kiteaudio.input/AudioInputSource> // io.github.yuroyami.kiteaudio.input/AudioInputSource.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.yuroyami.kiteaudio.input/AudioInputSource // io.github.yuroyami.kiteaudio.input/AudioInputSource.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.yuroyami.kiteaudio.input/AudioInputSource> // io.github.yuroyami.kiteaudio.input/AudioInputSource.values|values#static(){}[0]
+}
+
+abstract fun interface io.github.yuroyami.kiteaudio.input/AudioCaptureCallback { // io.github.yuroyami.kiteaudio.input/AudioCaptureCallback|null[0]
+    abstract fun captured(kotlin/FloatArray, kotlin/Int) // io.github.yuroyami.kiteaudio.input/AudioCaptureCallback.captured|captured(kotlin.FloatArray;kotlin.Int){}[0]
+}
+
+abstract interface io.github.yuroyami.kiteaudio.input/AudioInput { // io.github.yuroyami.kiteaudio.input/AudioInput|null[0]
+    abstract val frameSamples // io.github.yuroyami.kiteaudio.input/AudioInput.frameSamples|{}frameSamples[0]
+        abstract fun <get-frameSamples>(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInput.frameSamples.<get-frameSamples>|<get-frameSamples>(){}[0]
+    abstract val isRunning // io.github.yuroyami.kiteaudio.input/AudioInput.isRunning|{}isRunning[0]
+        abstract fun <get-isRunning>(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/AudioInput.isRunning.<get-isRunning>|<get-isRunning>(){}[0]
+
+    abstract fun close() // io.github.yuroyami.kiteaudio.input/AudioInput.close|close(){}[0]
+    abstract fun start(io.github.yuroyami.kiteaudio.input/AudioCaptureCallback) // io.github.yuroyami.kiteaudio.input/AudioInput.start|start(io.github.yuroyami.kiteaudio.input.AudioCaptureCallback){}[0]
+    abstract fun stop() // io.github.yuroyami.kiteaudio.input/AudioInput.stop|stop(){}[0]
+}
+
+sealed interface io.github.yuroyami.kiteaudio.input/AudioInputEvent { // io.github.yuroyami.kiteaudio.input/AudioInputEvent|null[0]
+    final class DeviceLost : io.github.yuroyami.kiteaudio.input/AudioInputEvent { // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost|null[0]
+        constructor <init>(kotlin/String) // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.DeviceLost.toString|toString(){}[0]
+    }
+
+    final class Failed : io.github.yuroyami.kiteaudio.input/AudioInputEvent { // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed|null[0]
+        constructor <init>(kotlin/String, kotlin/Throwable? = ...) // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+
+        final val cause // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable? // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.cause.<get-cause>|<get-cause>(){}[0]
+        final val reason // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.component1|component1(){}[0]
+        final fun component2(): kotlin/Throwable? // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/Throwable? = ...): io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.copy|copy(kotlin.String;kotlin.Throwable?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Failed.toString|toString(){}[0]
+    }
+
+    final class Overrun : io.github.yuroyami.kiteaudio.input/AudioInputEvent { // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun|null[0]
+        constructor <init>(kotlin/Int) // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.<init>|<init>(kotlin.Int){}[0]
+
+        final val droppedFrames // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.droppedFrames|{}droppedFrames[0]
+            final fun <get-droppedFrames>(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.droppedFrames.<get-droppedFrames>|<get-droppedFrames>(){}[0]
+
+        final fun component1(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.component1|component1(){}[0]
+        final fun copy(kotlin/Int = ...): io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.copy|copy(kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Overrun.toString|toString(){}[0]
+    }
+
+    final class Started : io.github.yuroyami.kiteaudio.input/AudioInputEvent { // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started|null[0]
+        constructor <init>(io.github.yuroyami.kiteaudio.input/VoiceProcessing) // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.<init>|<init>(io.github.yuroyami.kiteaudio.input.VoiceProcessing){}[0]
+
+        final val processing // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.processing|{}processing[0]
+            final fun <get-processing>(): io.github.yuroyami.kiteaudio.input/VoiceProcessing // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.processing.<get-processing>|<get-processing>(){}[0]
+
+        final fun component1(): io.github.yuroyami.kiteaudio.input/VoiceProcessing // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.component1|component1(){}[0]
+        final fun copy(io.github.yuroyami.kiteaudio.input/VoiceProcessing = ...): io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.copy|copy(io.github.yuroyami.kiteaudio.input.VoiceProcessing){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Started.toString|toString(){}[0]
+    }
+
+    final object Stopped : io.github.yuroyami.kiteaudio.input/AudioInputEvent { // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Stopped|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Stopped.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Stopped.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.yuroyami.kiteaudio.input/AudioInputEvent.Stopped.toString|toString(){}[0]
+    }
+}
+
+final class io.github.yuroyami.kiteaudio.input/VoiceProcessing { // io.github.yuroyami.kiteaudio.input/VoiceProcessing|null[0]
+    constructor <init>(kotlin/Boolean, kotlin/Boolean, kotlin/Boolean) // io.github.yuroyami.kiteaudio.input/VoiceProcessing.<init>|<init>(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val echoCanceller // io.github.yuroyami.kiteaudio.input/VoiceProcessing.echoCanceller|{}echoCanceller[0]
+        final fun <get-echoCanceller>(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.echoCanceller.<get-echoCanceller>|<get-echoCanceller>(){}[0]
+    final val gainControl // io.github.yuroyami.kiteaudio.input/VoiceProcessing.gainControl|{}gainControl[0]
+        final fun <get-gainControl>(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.gainControl.<get-gainControl>|<get-gainControl>(){}[0]
+    final val noiseSuppressor // io.github.yuroyami.kiteaudio.input/VoiceProcessing.noiseSuppressor|{}noiseSuppressor[0]
+        final fun <get-noiseSuppressor>(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.noiseSuppressor.<get-noiseSuppressor>|<get-noiseSuppressor>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.component3|component3(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): io.github.yuroyami.kiteaudio.input/VoiceProcessing // io.github.yuroyami.kiteaudio.input/VoiceProcessing.copy|copy(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/VoiceProcessing.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.yuroyami.kiteaudio.input/VoiceProcessing.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.yuroyami.kiteaudio.input/VoiceProcessing.toString|toString(){}[0]
+}
+
+final fun io.github.yuroyami.kiteaudio.input/audioInputAvailable(): kotlin/Boolean // io.github.yuroyami.kiteaudio.input/audioInputAvailable|audioInputAvailable(){}[0]
+final fun io.github.yuroyami.kiteaudio.input/openAudioInput(kotlin/Int = ..., io.github.yuroyami.kiteaudio.input/AudioInputSource = ..., kotlin/Function1<io.github.yuroyami.kiteaudio.input/AudioInputEvent, kotlin/Unit> = ...): io.github.yuroyami.kiteaudio.input/AudioInput // io.github.yuroyami.kiteaudio.input/openAudioInput|openAudioInput(kotlin.Int;io.github.yuroyami.kiteaudio.input.AudioInputSource;kotlin.Function1<io.github.yuroyami.kiteaudio.input.AudioInputEvent,kotlin.Unit>){}[0]

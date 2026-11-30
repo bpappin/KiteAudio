@@ -1,0 +1,174 @@
+package io.github.yuroyami.kiteaudio.input
+
+import android.media.AudioDeviceInfo
+import io.github.yuroyami.kiteaudio.core.ExperimentalKiteAudioApi
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
+
+/** The Android microphone on the host JVM, with a fake record in place of `AudioRecord`. */
+@OptIn(ExperimentalKiteAudioApi::class)
+class AndroidAudioInputTest {
+
+    /**
+     * A record that delivers silence in real time, 20 ms for each read of 960 samples.
+     * After [fullReads] reads it returns the error code of a dead `AudioRecord`.
+     */
+    private class FakeRecord(
+        override val processing: VoiceProcessing = VoiceProcessing(true, true, false),
+        private val fullReads: Int = Int.MAX_VALUE,
+        private val starts: Boolean = true,
+    ) : AndroidPcmRecord {
+        @Volatile var recording = false
+        @Volatile var released = false
+        val preferred = CopyOnWriteArrayList<String>()
+        private val reads = AtomicInteger()
+        override val bufferSizeInFrames: Int = 3840
+        override fun startRecording(): Boolean {
+            recording = starts
+            return starts
+        }
+        override fun stop() { recording = false }
+        override fun release() {
+            recording = false
+            released = true
+        }
+        override fun read(data: ShortArray, offset: Int, count: Int): Int {
+            if (reads.incrementAndGet() > fullReads) return -6
+            var waited = 0
+            while (recording && waited++ < 20) Thread.sleep(1)
+            return if (recording) count else 0
+        }
+        override fun raiseWorkerPriority() {}
+        override fun preferDevice(device: AudioDeviceInfo?): Boolean {
+            preferred += device.toString()
+            return true
+        }
+    }
+
+    private class Events {
+        val list = CopyOnWriteArrayList<AudioInputEvent>()
+        val stopped = CountDownLatch(1)
+        val failed = CountDownLatch(1)
+        val observer: (AudioInputEvent) -> Unit = {
+            list += it
+            if (it is AudioInputEvent.Stopped) stopped.countDown()
+            if (it is AudioInputEvent.Failed) failed.countDown()
+        }
+    }
+
+    @Test
+    fun aRecordDeliversExactFrames() {
+        for (frameSamples in intArrayOf(120, 240, 480, 960)) {
+            val events = Events()
+            val record = FakeRecord()
+            val sizes = CopyOnWriteArrayList<Int>()
+            val ten = CountDownLatch(10)
+            val input = AndroidAudioInput(frameSamples, record, events.observer)
+            assertEquals(frameSamples, input.frameSamples)
+            input.start { _, frames ->
+                sizes += frames
+                ten.countDown()
+            }
+            assertTrue(ten.await(2, TimeUnit.SECONDS), "10 frames of $frameSamples samples: ${events.list}")
+            assertTrue(input.isRunning)
+            input.stop()
+            assertFalse(input.isRunning)
+            assertFalse(record.recording)
+            assertTrue(sizes.all { it == frameSamples }, "$frameSamples: $sizes")
+            assertEquals(AudioInputEvent.Started(VoiceProcessing(true, true, false)), events.list.first())
+            assertEquals(AudioInputEvent.Stopped, events.list.last())
+            input.close()
+        }
+    }
+
+    @Test
+    fun stopIsSafeTwice() {
+        val events = Events()
+        val record = FakeRecord()
+        val input = AndroidAudioInput(960, record, events.observer)
+        val first = CountDownLatch(1)
+        input.start { _, _ -> first.countDown() }
+        assertTrue(first.await(2, TimeUnit.SECONDS), "a frame arrives")
+        input.stop()
+        input.stop()
+        input.close()
+        input.close()
+        assertTrue(record.released)
+        assertEquals(1, events.list.count { it is AudioInputEvent.Stopped })
+    }
+
+    @Test
+    fun anInputRecordsAgainAfterAStop() {
+        val events = Events()
+        val input = AndroidAudioInput(960, FakeRecord(), events.observer)
+        for (round in 1..2) {
+            val first = CountDownLatch(1)
+            input.start { _, _ -> first.countDown() }
+            assertTrue(first.await(2, TimeUnit.SECONDS), "a frame arrives in round $round")
+            input.stop()
+        }
+        input.close()
+        assertEquals(2, events.list.count { it is AudioInputEvent.Started })
+        assertEquals(2, events.list.count { it is AudioInputEvent.Stopped })
+    }
+
+    @Test
+    fun aReadErrorIsReportedLost() {
+        val events = Events()
+        val input = AndroidAudioInput(960, FakeRecord(fullReads = 3), events.observer)
+        input.start { _, _ -> }
+        assertTrue(events.stopped.await(2, TimeUnit.SECONDS), "Stopped arrives: ${events.list}")
+        assertFalse(input.isRunning)
+        assertIs<AudioInputEvent.DeviceLost>(events.list[events.list.size - 2])
+        assertEquals(AudioInputEvent.Stopped, events.list.last())
+        input.close()
+    }
+
+    @Test
+    fun aRecordThatDoesNotStartIsReportedAsFailed() {
+        val events = Events()
+        val input = AndroidAudioInput(960, FakeRecord(starts = false), events.observer)
+        input.start { _, _ -> }
+        assertTrue(events.failed.await(2, TimeUnit.SECONDS), "Failed arrives: ${events.list}")
+        assertFalse(input.isRunning)
+        input.close()
+    }
+
+    @Test
+    fun aCallbackThatThrowsIsReportedAndEndsTheStream() {
+        val events = Events()
+        val input = AndroidAudioInput(960, FakeRecord(), events.observer)
+        input.start { _, _ -> throw IllegalStateException("the callback broke") }
+        assertTrue(events.stopped.await(2, TimeUnit.SECONDS), "Stopped arrives: ${events.list}")
+        assertIs<IllegalStateException>(assertIs<AudioInputEvent.Failed>(events.list[events.list.size - 2]).cause)
+        input.close()
+    }
+
+    @Test
+    fun aDeviceChoiceReachesTheRecord() {
+        val record = FakeRecord()
+        val input: AudioInput = AndroidAudioInput(960, record) {}
+        assertTrue(input.preferDevice(null))
+        assertEquals(listOf("null"), record.preferred.toList())
+        input.close()
+    }
+
+    @Test
+    fun aDeviceChoiceOnAnotherInputDoesNothing() {
+        val other = object : AudioInput {
+            override val frameSamples: Int = 960
+            override val isRunning: Boolean = false
+            override fun start(callback: AudioCaptureCallback) {}
+            override fun stop() {}
+            override fun close() {}
+        }
+        assertFalse(other.preferDevice(null))
+    }
+}
