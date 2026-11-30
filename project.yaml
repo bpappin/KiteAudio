@@ -6,6 +6,7 @@ modules:
   - kiteaudio-codec
   - kiteaudio-codec-io
   - kiteaudio-core
+  - kiteaudio-input
   - kiteaudio-midi
   - kiteaudio-midi-coremidi
   - kiteaudio-midi-devices

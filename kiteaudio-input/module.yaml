@@ -1,0 +1,60 @@
+# Records mono Float32 PCM at 48 kHz from the default microphone: Java Sound on the JVM, AudioRecord
+# on Android and AVAudioEngine on iOS. The whole API is experimental.
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - iosArm64
+    - iosSimulatorArm64
+
+apply:
+  - ../library.module-template.yaml
+  - ../kmp.module-template.yaml
+
+dependencies:
+  - //kiteaudio-core: exported
+
+settings:
+  android:
+    namespace: io.github.yuroyami.kiteaudio.input
+    minSdk: 23
+  publishing:
+    pom:
+      name: KiteAudio Input
+      description: >-
+        Experimental microphone capture for Kotlin Multiplatform. Delivers mono Float32 samples at 48 kHz in frames of
+        a fixed size, from Java Sound on the JVM, AudioRecord on Android and AVAudioEngine on iOS, with the echo
+        canceller and the noise suppressor of the platform where they exist.
+
+# Pin the klib name to "io.github.yuroyami:kiteaudio-input", the group and artifact name. The committed
+# klib ABI dump records this name. Set it per platform: on @native, it also renames the
+# klibs of shared native code, which must keep their own names.
+settings@iosArm64:
+  kotlin:
+    freeCompilerArgs: [ -module-name=io.github.yuroyami:kiteaudio-input, -Xshort-module-name=kiteaudio-input ]
+
+settings@iosSimulatorArm64:
+  kotlin:
+    freeCompilerArgs: [ -module-name=io.github.yuroyami:kiteaudio-input, -Xshort-module-name=kiteaudio-input ]
+
+# Tests compile into their own klib, which needs a different name. The test blocks name the
+# same platforms as the blocks above, so the toolchain applies them last.
+test-settings@iosArm64:
+  kotlin:
+    freeCompilerArgs: [ -module-name=kiteaudio-input_test, -Xshort-module-name=kiteaudio-input_test ]
+
+test-settings@iosSimulatorArm64:
+  kotlin:
+    freeCompilerArgs: [ -module-name=kiteaudio-input_test, -Xshort-module-name=kiteaudio-input_test ]
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so run `./kotlin build` first.
+    klibPlatforms: [ iosArm64, iosSimulatorArm64 ]
+  dokka:
+    enabled: true
+    moduleName: kiteaudio-input
+    footerMessage: Apache-2.0 · KiteAudio is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteAudio/blob/main/kiteaudio-input/src
