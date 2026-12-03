@@ -89,6 +89,7 @@ nav:
       - Encode FLAC: tasks/encode-flac.md
       - Use kotlinx-io: tasks/kotlinx-io.md
       - Play decoded audio: tasks/play-audio.md
+      - Record from the microphone: tasks/record-audio.md
       - Measure loudness: loudness.md
       - Draw a waveform: waveform.md
       - Change the sample rate: resample.md

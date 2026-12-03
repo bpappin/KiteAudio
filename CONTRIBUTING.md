@@ -80,13 +80,15 @@ toolchain downloads its own JDK, Kotlin/Native, Node.js and Chrome. `./kotlin bu
 builds every module, and `./kotlin test` runs the tests. Android steps need the
 Android SDK in `ANDROID_HOME`.
 
-The MIDI, synth and output modules have their own JVM tests:
+The MIDI, synth, output and input modules have their own JVM tests:
 
 ```sh
 ./kotlin test -m kiteaudio-midi -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -p jvm
 ./kotlin test -m kiteaudio-synth -p jvm
 ./kotlin test -m kiteaudio-output -p jvm
 ./kotlin test -m kiteaudio-output -p android
+./kotlin test -m kiteaudio-input -p jvm
+./kotlin test -m kiteaudio-input -p android
 python3 .github/scripts/web-tests/run.py --module kiteaudio-midi --module kiteaudio-synth --module kiteaudio-output
 ```
 
@@ -94,6 +96,9 @@ The last command runs the MIDI, synth and output tests on JS and wasmJs in Node,
 codec modules' web tests run below. It also runs the MIDI and synth tests on wasmWasi.
 
 The `kiteaudio-output` JVM tests open the default output device and play a quiet tone.
+Most `kiteaudio-input` JVM tests use a fake input line. The tests with `aLine` in their name
+record from the default microphone, and they are skipped on a machine with none. The
+`kiteaudio-input` Android tests use a fake record, and iOS has no tests yet.
 Set `KITEAUDIO_MIDI_CORPUS` to a folder of `.mid` files to run the MIDI corpus tests.
 The rest of this section is about the codec modules.
 
@@ -228,16 +233,16 @@ identity to match. Its implementation source stays unopened.
 
 ## Releasing
 
-`.github/workflows/publish.yml` publishes all eight modules to Maven Central. It starts when a
+`.github/workflows/publish.yml` publishes all nine modules to Maven Central. It starts when a
 GitHub release is published. The release tag must name the version in
-`library.module-template.yaml`, for example `0.3.0` or `v0.3.0`. Started by hand from the
+`library.module-template.yaml`, for example `0.4.0` or `v0.4.0`. Started by hand from the
 Actions tab, it is a dry run: it does every step except the upload.
 
 The workflow has three jobs:
 
 1. `bundle` runs on macOS. It compiles the release klibs of every platform and checks the
    public JVM and klib API against the committed dumps. Then `scripts/central-zip.sh` signs
-   each module and merges the eight Maven Central zips into one.
+   each module and merges the nine Maven Central zips into one.
 2. `consumer` runs on Linux. It unpacks the zip as a Maven repository and runs the tests of
    `consumer-check/` on the JVM and on `linuxX64`. `consumer-check/` is a separate project that
    uses the published artifacts, as a user's project does.

@@ -6,13 +6,13 @@ without touching the audio. The same code runs on every target.
 
 ## Install
 
-0.3.0 is on Maven Central. Add the artifacts you need:
+0.4.0 is on Maven Central. Add the artifacts you need:
 
 ```kotlin
 dependencies {
-    implementation("io.github.yuroyami:kiteaudio-codec:0.3.0")
+    implementation("io.github.yuroyami:kiteaudio-codec:0.4.0")
     // Optional, for files through kotlinx-io:
-    implementation("io.github.yuroyami:kiteaudio-codec-io:0.3.0")
+    implementation("io.github.yuroyami:kiteaudio-codec-io:0.4.0")
 }
 ```
 
@@ -43,7 +43,8 @@ Short pages that each end in code to paste: [decode a file](tasks/decode.md),
 [stream and seek](tasks/stream-and-seek.md), [play gapless](tasks/gapless.md),
 [read tags](tasks/read-tags.md), [edit tags](tasks/edit-tags.md),
 [cover art](tasks/cover-art.md), [encode FLAC](tasks/encode-flac.md),
-[use kotlinx-io](tasks/kotlinx-io.md) and [play decoded audio](tasks/play-audio.md). Every
+[use kotlinx-io](tasks/kotlinx-io.md), [play decoded audio](tasks/play-audio.md) and
+[record from the microphone](tasks/record-audio.md). Every
 code sample on those pages is included from a test that runs in the build.
 
 ## Guides

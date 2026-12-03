@@ -15,6 +15,7 @@ what you read is what was run.
 | Write a lossless file | [Encode FLAC](encode-flac.md) |
 | Read and write files on disk | [Use kotlinx-io](kotlinx-io.md) |
 | Hear the result on Android, Apple platforms, the JVM or a browser | [Play decoded audio](play-audio.md) |
+| Record sound on Android, iOS or the JVM | [Record from the microphone](record-audio.md) |
 | Normalize volume or write ReplayGain tags | [Measure loudness](../loudness.md) |
 | Draw an overview of a file | [Draw a waveform](../waveform.md) |
 | Match an output device's rate | [Change the sample rate](../resample.md) |

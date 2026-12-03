@@ -1,8 +1,8 @@
 # KiteAudio
 
 Audio libraries written in Kotlin for Kotlin Multiplatform. KiteAudio decodes and encodes
-audio files, reads and writes MIDI, renders SoundFont instruments to PCM and plays PCM on an
-output device. Each library is a separate artifact, so a project adds only the parts it needs.
+audio files, reads and writes MIDI, renders SoundFont instruments to PCM, plays PCM on an
+output device and records PCM from a microphone. Each library is a separate artifact, so a project adds only the parts it needs.
 
 <sub>AI tools wrote much of the code, tests and documentation in this project, under the
 direction and review of its author.</sub>
@@ -12,7 +12,7 @@ direction and review of its author.</sub>
 
 ## Modules
 
-Every artifact has the group `io.github.yuroyami` and the version 0.3.0.
+Every artifact has the group `io.github.yuroyami` and the version 0.4.0.
 
 | Artifact | What it does | Targets |
 |---|---|---|
@@ -24,8 +24,9 @@ Every artifact has the group `io.github.yuroyami` and the version 0.3.0.
 | `kiteaudio-midi-coremidi` | CoreMIDI ports for a macOS desktop JVM, through the foreign function API. Needs JDK 22 or later at runtime. | JVM |
 | [`kiteaudio-synth`](kiteaudio-synth/README.md) | SoundFont reading and writing, and a sample-based synthesizer that renders Float32 PCM. Depends on kotlin-stdlib only. | The same 22 |
 | [`kiteaudio-output`](kiteaudio-output/README.md) | Callback-based mono and stereo audio output through Java Sound, AudioTrack, AudioQueue and Web Audio. | JVM, Android, iOS, macOS, JS, Wasm |
+| [`kiteaudio-input`](kiteaudio-input/README.md) | Experimental microphone capture: mono Float32 PCM at 48 kHz through Java Sound, AudioRecord and AVAudioEngine. | JVM, Android, iOS (iosArm64, iosSimulatorArm64) |
 
-The README of each MIDI, synth and output module describes that module. The rest of this page
+The README of each MIDI, synth, output and input module describes that module. The rest of this page
 describes the two codec modules. The code and the docs name the codec AudioKodec.
 
 ## The codec
@@ -49,15 +50,15 @@ the codec's own reference decoder.
 
 ## Install
 
-0.3.0 is on Maven Central. Add the artifacts you need:
+0.4.0 is on Maven Central. Add the artifacts you need:
 
 With Gradle:
 
 ```kotlin
 dependencies {
-    implementation("io.github.yuroyami:kiteaudio-codec:0.3.0")
+    implementation("io.github.yuroyami:kiteaudio-codec:0.4.0")
     // Optional, for files through kotlinx-io:
-    implementation("io.github.yuroyami:kiteaudio-codec-io:0.3.0")
+    implementation("io.github.yuroyami:kiteaudio-codec-io:0.4.0")
 }
 ```
 
@@ -65,9 +66,9 @@ With the Kotlin Toolchain, in `module.yaml`:
 
 ```yaml
 dependencies:
-  - io.github.yuroyami:kiteaudio-codec:0.3.0
+  - io.github.yuroyami:kiteaudio-codec:0.4.0
   # Optional, for files through kotlinx-io:
-  - io.github.yuroyami:kiteaudio-codec-io:0.3.0
+  - io.github.yuroyami:kiteaudio-codec-io:0.4.0
 ```
 
 The JVM artifacts need Java 21 or newer.

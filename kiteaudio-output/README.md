@@ -33,11 +33,12 @@ mono or stereo `FloatArray` samples; the native backends clamp them and convert 
 
 There is no Compose dependency, UI, audio decoder, synthesizer or input stream. Pair it
 with [`kiteaudio-synth`](../kiteaudio-synth/README.md) to generate sound,
+[`kiteaudio-input`](../kiteaudio-input/README.md) to record from a microphone,
 [`kiteaudio-midi`](../kiteaudio-midi/README.md) to read MIDI messages, and [`kiteaudio-codec`](../README.md#the-codec)
 to decode audio files.
 
 > [!NOTE]
-> The version is `0.3.0`. The API can still change.
+> The version is `0.4.0`. The API can still change.
 
 ## Install
 
@@ -47,7 +48,7 @@ to decode audio files.
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.yuroyami:kiteaudio-output:0.3.0")
+            implementation("io.github.yuroyami:kiteaudio-output:0.4.0")
         }
     }
 }
@@ -58,7 +59,7 @@ block. With the Kotlin Toolchain, add it to `module.yaml`:
 
 ```yaml
 dependencies:
-  - io.github.yuroyami:kiteaudio-output:0.3.0
+  - io.github.yuroyami:kiteaudio-output:0.4.0
 ```
 
 ## A quick tour
@@ -307,7 +308,7 @@ need an explicit handoff.
 | Precision | Native backends clamp float samples to `[-1, 1]` and quantize them to 16-bit PCM without dithering. The browser passes Float32 through unchanged. |
 | Apple latency | AudioQueue uses three queued buffers. A render-callback AudioUnit backend is not implemented. |
 | Browser techniques | The worklet counts every frame of silence it plays; scheduled buffers estimate a `DeviceUnderrun` from the context clock, and allocate an `AudioBuffer` and a source node for every block. Nothing says which technique an output settled on. |
-| Input | Recording and full-duplex streams are not implemented. |
+| Input | Recording is in [`kiteaudio-input`](../kiteaudio-input/README.md), a separate stream. Full-duplex streams are not implemented. |
 
 See the [issue tracker](https://github.com/yuroyami/KiteAudio/issues) for defects and proposed
 improvements. This README describes the current implementation; it does not certify audio
