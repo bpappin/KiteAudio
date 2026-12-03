@@ -23,6 +23,7 @@ test-dependencies@jvm:
   - $libs.kiteaudio.midi.devices
   - $libs.kiteaudio.midi.coremidi
   - $libs.kiteaudio.output
+  - $libs.kiteaudio.input
 
 settings:
   kotlin:

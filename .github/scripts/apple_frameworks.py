@@ -28,6 +28,8 @@ CACHE = Path.home() / ("Library/Caches/JetBrains/Kotlin" if sys.platform == "dar
 # An export entry is a module name or a Maven artifact name without the platform suffix.
 IOS = ("iosArm64", "iosSimulatorArm64", "iosX64")
 APPLE = IOS + ("macosArm64",)
+# kiteaudio-input builds for the arm64 iOS platforms only.
+ARM64_IOS = ("iosArm64", "iosSimulatorArm64")
 FRAMEWORKS = {
     "AudioKodec": {"module": "kiteaudio-codec", "export": ["kiteaudio-core"], "platforms": IOS, "attribution": True},
     "AudioKodecIO": {"module": "kiteaudio-codec-io", "export": [], "platforms": IOS, "attribution": True},
@@ -37,6 +39,8 @@ FRAMEWORKS = {
     "KiteSynth": {"module": "kiteaudio-synth", "export": [], "platforms": APPLE, "attribution": False},
     "KiteAudioOutput": {"module": "kiteaudio-output", "export": ["kiteaudio-core"], "platforms": APPLE,
                         "attribution": False},
+    "KiteAudioInput": {"module": "kiteaudio-input", "export": ["kiteaudio-core"], "platforms": ARM64_IOS,
+                       "attribution": False},
 }
 # The file that holds settings.kotlin.version.
 KOTLIN_VERSION_FILE = "library.module-template.yaml"

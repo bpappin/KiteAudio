@@ -11,3 +11,4 @@ kiteaudio-midi-devices = { module = "io.github.yuroyami:kiteaudio-midi-devices",
 kiteaudio-midi-coremidi = { module = "io.github.yuroyami:kiteaudio-midi-coremidi", version.ref = "kiteaudio" }
 kiteaudio-synth = { module = "io.github.yuroyami:kiteaudio-synth", version.ref = "kiteaudio" }
 kiteaudio-output = { module = "io.github.yuroyami:kiteaudio-output", version.ref = "kiteaudio" }
+kiteaudio-input = { module = "io.github.yuroyami:kiteaudio-input", version.ref = "kiteaudio" }

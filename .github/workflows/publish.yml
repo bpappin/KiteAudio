@@ -72,7 +72,7 @@ jobs:
       # Only the code a release ships compiles here, in the release variant that the Maven Central zip
       # reuses. The toolchain starts one Kotlin/Native compiler JVM of up to 3 GB per task with no
       # limit, and the runner has 7 GB. So each native platform compiles in calls of its own: the
-      # codec modules first, then the MIDI, synth and output modules, the groups of ci.yml and
+      # codec modules first, then the MIDI, synth, output and input modules, the groups of ci.yml and
       # instruments.yml. The task list comes from the toolchain, so a platform that a module.yaml
       # adds compiles here too.
       - name: Compile the native platforms, one platform at a time
@@ -82,7 +82,7 @@ jobs:
           platforms=$(sed -nE 's/^:[a-z-]+:compile([A-Za-z0-9]+)Release$/\1/p' <<<"$tasks" | sort -u)
           for platform in $platforms; do
             echo "::group::$platform"
-            for group in 'kiteaudio-(core|codec|codec-io)' 'kiteaudio-(midi|midi-devices|synth|output)'; do
+            for group in 'kiteaudio-(core|codec|codec-io)' 'kiteaudio-(midi|midi-devices|synth|output|input)'; do
               batch=$(grep -E "^:$group:compile${platform}Release$" <<<"$tasks" || true)
               if [ -n "$batch" ]; then
                 # shellcheck disable=SC2086
@@ -116,15 +116,15 @@ jobs:
       - name: Check the public JVM API
         run: >-
           ./kotlin check abi -m kiteaudio-core -m kiteaudio-codec -m kiteaudio-codec-io -m kiteaudio-midi
-          -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -m kiteaudio-synth -m kiteaudio-output
+          -m kiteaudio-midi-devices -m kiteaudio-midi-coremidi -m kiteaudio-synth -m kiteaudio-output -m kiteaudio-input
 
       # kiteaudio-midi-coremidi is a JVM library, so it has no klib.
       - name: Check the public klib API
         run: >-
           ./kotlin check klibAbi -m kiteaudio-core -m kiteaudio-codec -m kiteaudio-codec-io -m kiteaudio-midi
-          -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output
+          -m kiteaudio-midi-devices -m kiteaudio-synth -m kiteaudio-output -m kiteaudio-input
 
-      # The toolchain compiles, signs and zips each module, and the script merges the eight zips into
+      # The toolchain compiles, signs and zips each module, and the script merges the nine zips into
       # one. Uploaded as one deployment, the release passes Central's checks as a whole and goes out
       # complete or not at all. A dry run builds the same zip, so it tests all but the upload.
       - name: Build the Maven Central zip
@@ -134,6 +134,7 @@ jobs:
         run: >-
           scripts/central-zip.sh build/central-bundle.zip kiteaudio-core kiteaudio-codec kiteaudio-codec-io
           kiteaudio-midi kiteaudio-midi-devices kiteaudio-midi-coremidi kiteaudio-synth kiteaudio-output
+          kiteaudio-input
 
       - name: List the files in the Maven Central zip
         run: zipinfo -1 build/central-bundle.zip
@@ -181,7 +182,7 @@ jobs:
           repo="$RUNNER_TEMP/maven-repo"
           unzip -q "$RUNNER_TEMP/central-bundle/central-bundle.zip" -d "$repo"
           for module in kiteaudio-core kiteaudio-codec kiteaudio-codec-io kiteaudio-midi \
-            kiteaudio-midi-devices kiteaudio-midi-coremidi kiteaudio-synth kiteaudio-output; do
+            kiteaudio-midi-devices kiteaudio-midi-coremidi kiteaudio-synth kiteaudio-output kiteaudio-input; do
             pom="$repo/io/github/yuroyami/$module/$VERSION/$module-$VERSION.pom"
             test -f "$pom" || { echo "::error::the zip has no $module $VERSION"; exit 1; }
           done
