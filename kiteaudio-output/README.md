@@ -287,7 +287,8 @@ need an explicit handoff.
   by itself: call `start()` again after `Stopped` to play. A `stop()` or `close()` by the app
   sends no `DeviceLost`. These events end a stream:
   - JVM and Android: writes that make no progress, or a write that returns an invalid count.
-  - iOS: an audio session interruption that begins, for example a phone call, Siri or an alarm.
+  - iOS: an audio session interruption that begins, for example a phone call, an alarm or a
+    timer. Siri on iOS 27 only lowers the volume, and that is not an interruption.
     A route change that removes the output device, for example unplugged headphones. A loss or
     a reset of the system media services. After a reset, the next `start()` opens a new queue.
   - macOS: an AudioQueue that stops running. A move to a new default device that keeps the
