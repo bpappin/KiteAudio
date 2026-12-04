@@ -7,7 +7,7 @@ messages, and connect to instruments through the MIDI service of the platform.
 <sub>AI tools wrote much of the code, tests and documentation in this project, under the direction
 and review of its author.</sub>
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../LICENSE)
 
 This README gives a tour of the three MIDI modules. The KDoc in the source describes each API.
@@ -291,7 +291,7 @@ instrument testing.
 
 | Module / backend | Platforms | Requirements and behavior |
 | --- | --- | --- |
-| `kiteaudio-midi` | Android, JVM, `js`, `wasmJs`, `wasmWasi`, `iosArm64`, `iosSimulatorArm64`, `iosX64`, `macosArm64`, `tvosArm64`, `tvosSimulatorArm64`, `watchosArm32`, `watchosArm64`, `watchosDeviceArm64`, `watchosSimulatorArm64`, `linuxX64`, `linuxArm64`, `mingwX64`, `androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, `androidNativeX64` | Android minSdk 23. File operations are synchronous computation over byte arrays. |
+| `kiteaudio-midi` | Android, JVM, `js`, `wasmJs`, `wasmWasi`, `iosArm64`, `iosSimulatorArm64`, `iosX64`, `macosArm64`, `tvosArm64`, `tvosSimulatorArm64`, `watchosArm64`, `watchosDeviceArm64`, `watchosSimulatorArm64`, `linuxX64`, `linuxArm64`, `mingwX64`, `androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, `androidNativeX64` | Android minSdk 23. File operations are synchronous computation over byte arrays. |
 | `kiteaudio-midi-devices` Android | Android | minSdk 23; uses the byte-stream MIDI transport. Devices without MIDI support produce no ports. |
 | `kiteaudio-midi-devices` JVM | JVM on macOS, Linux or Windows with an available Java MIDI provider | Uses `javax.sound.midi`; scans once per second. Physical transport is reported as `UNKNOWN`. Provider availability varies by runtime and OS. |
 | `kiteaudio-midi-devices` Apple | iOS device and simulator targets above, native macOS arm64 | CoreMIDI platform bindings; callbacks arrive on CoreMIDI threads. |

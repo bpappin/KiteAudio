@@ -12,7 +12,6 @@ product:
     - macosArm64
     - tvosArm64
     - tvosSimulatorArm64
-    - watchosArm32
     - watchosArm64
     - watchosDeviceArm64
     - watchosSimulatorArm64
@@ -84,10 +83,6 @@ settings@tvosArm64:
     freeCompilerArgs: [ -module-name=io.github.yuroyami:kiteaudio-codec-io, -Xshort-module-name=kiteaudio-codec-io ]
 
 settings@tvosSimulatorArm64:
-  kotlin:
-    freeCompilerArgs: [ -module-name=io.github.yuroyami:kiteaudio-codec-io, -Xshort-module-name=kiteaudio-codec-io ]
-
-settings@watchosArm32:
   kotlin:
     freeCompilerArgs: [ -module-name=io.github.yuroyami:kiteaudio-codec-io, -Xshort-module-name=kiteaudio-codec-io ]
 
@@ -169,10 +164,6 @@ test-settings@tvosSimulatorArm64:
   kotlin:
     freeCompilerArgs: [ -module-name=kiteaudio-codec-io_test, -Xshort-module-name=kiteaudio-codec-io_test ]
 
-test-settings@watchosArm32:
-  kotlin:
-    freeCompilerArgs: [ -module-name=kiteaudio-codec-io_test, -Xshort-module-name=kiteaudio-codec-io_test ]
-
 test-settings@watchosArm64:
   kotlin:
     freeCompilerArgs: [ -module-name=kiteaudio-codec-io_test, -Xshort-module-name=kiteaudio-codec-io_test ]
@@ -217,7 +208,7 @@ plugins:
   abi-check:
     enabled: true
     # The klibAbi check reads the klibs of these platforms, so run `./kotlin build` first.
-    klibPlatforms: [ androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64 ]
+    klibPlatforms: [ androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64 ]
   dokka:
     enabled: true
     moduleName: kiteaudio-codec-io

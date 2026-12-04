@@ -1,4 +1,4 @@
-// UnsafeNumber: the size_t and ssize_t of pread are 32 bits wide on watchosArm32 and 64 on the other Apple platforms.
+// UnsafeNumber: the size_t and ssize_t of pread are 32 bits wide on watchosArm64 and 64 on the other Apple platforms.
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, kotlinx.cinterop.UnsafeNumber::class)
 
 package io.github.yuroyami.kiteaudio.codec.io

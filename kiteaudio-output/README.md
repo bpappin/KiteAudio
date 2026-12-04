@@ -7,7 +7,7 @@ backend of the platform.
 <sub>AI tools wrote much of the code, tests and documentation in this project, under the direction
 and review of its author.</sub>
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../LICENSE)
 
 ## What you get

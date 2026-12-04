@@ -7,7 +7,7 @@ stereo Float32 PCM from `commonMain`.
 <sub>AI tools wrote much of the code, tests and documentation in this project, under the direction
 and review of its author.</sub>
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../LICENSE)
 
 ## What you get
@@ -266,7 +266,7 @@ All production code is common Kotlin in `kiteaudio-synth/src`. These are the tar
 | iOS devices | `iosArm64`. `.github/scripts/apple_frameworks.py` links a dynamic framework named `KiteSynth`. |
 | iOS simulators | `iosSimulatorArm64` and `iosX64`. The script links the same framework name. |
 | macOS Native | `macosArm64`. The script links the same framework name. |
-| tvOS and watchOS | `tvosArm64`, `tvosSimulatorArm64`, `watchosArm32`, `watchosArm64`, `watchosDeviceArm64` and `watchosSimulatorArm64`. CI builds these klibs but runs no tests on them. |
+| tvOS and watchOS | `tvosArm64`, `tvosSimulatorArm64`, `watchosArm64`, `watchosDeviceArm64` and `watchosSimulatorArm64`. CI builds these klibs but runs no tests on them. |
 | Web | `js`, `wasmJs` and `wasmWasi`. Rendering is the same common code; sending the samples to Web Audio is the app's job. |
 | Linux Native | `linuxX64` and `linuxArm64`. |
 | Windows Native | `mingwX64`. |

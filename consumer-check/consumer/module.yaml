@@ -27,7 +27,7 @@ test-dependencies@jvm:
 
 settings:
   kotlin:
-    version: 2.4.21
+    version: 2.5.0
   jvm:
     jdk:
       # kiteaudio-midi-coremidi needs JDK 22 or later at runtime.
