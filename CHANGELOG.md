@@ -1,9 +1,68 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
-- `kiteaudio-codec` has an experimental Opus packet API. `OpusPacketEncoder` and `OpusPacketDecoder` encode and decode single Opus packets with no container, for sound that travels over a network in real time. The encoder takes a complexity from 0 to 10, and the decoder hides lost packets.
-- `kiteaudio-input` is a new experimental module. It records the default microphone as mono Float32 PCM at 48 kHz, in frames of a fixed size, on the JVM, Android and iOS. Both additions need `@OptIn(ExperimentalKiteAudioApi::class)`, and their API can change in any release.
+KiteAudio 0.4.0 adds two experimental parts for sound that travels over a network in real
+time, such as a voice chat: a module that records the microphone, and an Opus codec for
+single packets. The API of 0.3.0 does not change, so a project on 0.3.0 only changes the
+version number. All nine artifacts have version 0.4.0: the eight artifacts of 0.3.0 and the
+new `kiteaudio-input`.
+
+### Experimental API
+
+- `kiteaudio-core` has the new annotation `ExperimentalKiteAudioApi`. It marks an API that can
+  change or disappear in any release.
+- Code that calls such an API needs `@OptIn(ExperimentalKiteAudioApi::class)`. Without the
+  opt-in, the code does not compile.
+- Everything that 0.4.0 adds is experimental: the whole `kiteaudio-input` module and the two
+  Opus packet classes.
+
+### Added: the input module
+
+- The new artifact `io.github.yuroyami:kiteaudio-input` records the default microphone. Its
+  package is `io.github.yuroyami.kiteaudio.input`. It builds for `jvm`, `android`, `iosArm64` and
+  `iosSimulatorArm64`. It depends on `kiteaudio-core` and exposes it.
+- `openAudioInput` opens the microphone and returns an `AudioInput`. `start` records, `stop`
+  ends the stream, and `close` frees the microphone.
+- An `AudioCaptureCallback` receives mono Float32 samples at 48 kHz, in frames of one fixed
+  size: 120, 240, 480 or 960 samples (2.5, 5, 10 or 20 ms).
+- `AudioInputSource.Voice` asks the platform for its echo canceller and its noise suppressor.
+  `AudioInputSource.Raw` asks for no voice processing. `AudioInputEvent.Started` carries a
+  `VoiceProcessing` value that says what the platform really turned on.
+- `AudioInputEvent` also reports a stop (`Stopped`), lost samples (`Overrun`), a stream that
+  the system ended (`DeviceLost`) and a failure (`Failed`).
+- When the system ends a stream, the input sends `DeviceLost` and then `Stopped`, and it does
+  not resume by itself. The app calls `start()` again. `kiteaudio-output` follows the same rule.
+- `audioInputAvailable()` says whether the platform has a microphone that the module can open.
+- On Android, `AudioInput.preferDevice` records from a chosen `AudioDeviceInfo`.
+- The backends are Java Sound on the JVM, `AudioRecord` on Android and `AVAudioEngine` on iOS.
+- The module asks for no permission and changes no audio session. The app asks for the
+  microphone permission. On iOS the app also sets an `AVAudioSession` category that records.
+- For Swift, `.github/scripts/apple_frameworks.py` links the framework `KiteAudioInput` for
+  `iosArm64` and `iosSimulatorArm64`.
+- The tests drive the JVM and Android code with a fake line and a fake record. No Android or
+  iOS device has run the capture code yet, and iOS has no tests.
+- The [README of kiteaudio-input](kiteaudio-input/README.md) describes the thread rules and the
+  limits of each platform. The new docs page "Record from the microphone" records a WAV file.
+
+### Added in the codec
+
+- `OpusPacketEncoder` encodes Float32 PCM at 48 kHz into single Opus packets, one frame in each
+  packet, with no container. Use it for sound that travels over a network in real time.
+- The encoder takes 1 or 2 channels, a bit rate from 6,000 to 510,000 bit/s, a frame of 120,
+  240, 480 or 960 samples, and a complexity from 0 to 10. With `vbr = false` every packet has
+  the same size. A packet is at most `OpusPacketEncoder.MAX_PACKET_BYTES` (1275) bytes long.
+- The encoder uses the CELT mode of Opus at full bandwidth, as the Ogg Opus file encoder does.
+- `OpusPacketDecoder` decodes single packets of every Opus mode into Float32 PCM at 8, 12, 16,
+  24 or 48 kHz, in mono or stereo. `conceal` fills the place of a lost packet, and `reset`
+  starts a new stream.
+- The Ogg Opus file encoder, `EncodeTarget.opus`, writes the same files as in 0.3.0.
+- The encoding guide has the new section "Single packets for real time".
+
+### Build
+
+- The publish workflow, the consumer check and the API site include `kiteaudio-input`.
+- The workflow for the MIDI, synth and output modules also runs the checks of `kiteaudio-input`.
 
 ## 0.3.0 - 2026-11-27
 
