@@ -940,7 +940,10 @@ class AppleAudioOutputRegressionTest {
             assertFalse(output.isRunning)
             usleep(60_000u)
             settle(output, driver)
-            assertEquals(0, events.stops, "released before the fallback: ${events.all}")
+            // A machine that stalls past the fallback time cannot show the state before the fallback.
+            if (before.elapsedNow().inWholeMilliseconds < 110) {
+                assertEquals(0, events.stops, "released before the fallback: ${events.all}")
+            }
             await { events.stops == 1 }
             val waited = before.elapsedNow().inWholeMilliseconds
             assertTrue(waited in 110..2_000, "the fallback came after $waited ms")
