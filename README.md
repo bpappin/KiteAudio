@@ -72,6 +72,8 @@ dependencies:
 ```
 
 The JVM artifacts need Java 21 or newer.
+The artifacts for iOS, macOS, tvOS, watchOS, Linux, Windows, Android Native, JS and Wasm need
+Kotlin 2.5.0 or newer in your project.
 
 ## Usage
 

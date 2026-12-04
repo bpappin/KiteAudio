@@ -4,9 +4,9 @@
 
 KiteAudio 0.4.0 adds two experimental parts for sound that travels over a network in real
 time, such as a voice chat: a module that records the microphone, and an Opus codec for
-single packets. The API of 0.3.0 does not change, so a project on 0.3.0 only changes the
-version number. All nine artifacts have version 0.4.0: the eight artifacts of 0.3.0 and the
-new `kiteaudio-input`.
+single packets. The API of 0.3.0 does not change. KiteAudio is now built with Kotlin 2.5.0,
+and that has two effects on a project that uses 0.3.0: see "Changed: Kotlin 2.5.0". All nine
+artifacts have version 0.4.0: the eight artifacts of 0.3.0 and the new `kiteaudio-input`.
 
 ### Experimental API
 
@@ -58,6 +58,19 @@ new `kiteaudio-input`.
   starts a new stream.
 - The Ogg Opus file encoder, `EncodeTarget.opus`, writes the same files as in 0.3.0.
 - The encoding guide has the new section "Single packets for real time".
+
+### Changed: Kotlin 2.5.0
+
+- KiteAudio is built with Kotlin 2.5.0. Version 0.3.0 was built with Kotlin 2.4.21.
+- A project that uses KiteAudio on iOS, macOS, tvOS, watchOS, Linux, Windows, Android Native,
+  JS or Wasm needs Kotlin 2.5.0 or later. A Kotlin 2.4 compiler cannot read the libraries
+  that Kotlin 2.5.0 builds for these platforms.
+- A project that uses KiteAudio only on the JVM or on Android can stay on Kotlin 2.4.
+- The `watchosArm32` target is removed, because Kotlin 2.5.0 does not compile it. In 0.3.0,
+  `kiteaudio-core`, `kiteaudio-codec`, `kiteaudio-codec-io`, `kiteaudio-midi` and
+  `kiteaudio-synth` had this target. A project that builds for `watchosArm32` stays on 0.3.0.
+- The other watchOS targets do not change: `watchosArm64`, `watchosDeviceArm64` and
+  `watchosSimulatorArm64`.
 
 ### Build
 
