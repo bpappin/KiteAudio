@@ -101,7 +101,7 @@ class WavPackTest {
         val cut = bytes.copyOf(bytes.size - 100)
         assertFailsWith<TruncatedStreamException> { AudioKodec.decode(cut) }
         val kept = AudioKodec.decode(cut, DecodeOptions(tolerant = true))
-        assertEquals(900, kept.frames.toInt())
+        assertEquals(900, kept.frames)
     }
 
     private class Shape(val frames: Int, val channels: Int, val bits: Int)

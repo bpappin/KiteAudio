@@ -20,7 +20,7 @@ internal actual fun openFileReadHandle(path: Path): FileReadHandle {
     return try {
         val metadata = fs.fstatSync(descriptor, js("({ bigint: true })"))
         if (metadata.isFile() != true) throw IOException("not a regular audio file: $path")
-        val length = (metadata.size.toString() as String).toLongOrNull() ?: -1L
+        val length = metadata.size.toString().toLongOrNull() ?: -1L
         object : FileReadHandle {
             override val size: Long = length
             override fun readAt(position: Long, into: ByteArray, offset: Int, count: Int): Int =

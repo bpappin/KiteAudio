@@ -27,7 +27,7 @@ class AacTest {
         val decoded = AudioKodec.decode(fixture())
         assertEquals(22_050, decoded.format.sampleRate)
         assertEquals(ChannelLayout.STEREO, decoded.format.channelLayout)
-        assertEquals(8 * 1024, decoded.frames.toInt())
+        assertEquals(8 * 1024, decoded.frames)
         val samples = decoded.samples
         for (block in 0 until 8) {
             for (c in 0 until 2) {
@@ -72,7 +72,7 @@ class AacTest {
             val file = adts(listOf(block, block, block), rateIndex = 12, configuration = 2, blocksPerFrame = 3, crc = crc)
             val decoded = AudioKodec.decode(file)
             assertEquals(7_350, decoded.format.sampleRate)
-            assertEquals(3 * 1024, decoded.frames.toInt(), "crc $crc")
+            assertEquals(3 * 1024, decoded.frames, "crc $crc")
             assertTrue(decoded.samples.all { it == 0f })
         }
     }

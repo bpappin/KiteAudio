@@ -86,7 +86,7 @@ class MusepackOracleTest {
         val case = Case(5, 2, 44_100, extra = listOf("--tag", "Title=Musepack oracle"))
         val bytes = encode(tools, case).readBytes()
         assertEquals("Musepack oracle", AudioKodec.readTags(bytes)[TagField.TITLE])
-        assertEquals(case.frames, AudioKodec.decode(bytes).frames.toInt())
+        assertEquals(case.frames, AudioKodec.decode(bytes).frames)
         assertFailsWith<TruncatedStreamException> { AudioKodec.decode(bytes.copyOf(bytes.size / 2)) }
     }
 

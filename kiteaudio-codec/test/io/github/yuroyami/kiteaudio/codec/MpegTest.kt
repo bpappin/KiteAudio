@@ -146,8 +146,6 @@ class MpegTest {
             else -> 4
         }
         val bitrate = bitrateFor(version, layer, bitrateIndex)
-        // Kotlin 2.4.21 for Wasm compiles a subject-less when over two Int locals
-        // incorrectly, so this when has a subject.
         val samples = when (layer) {
             1 -> 384
             2 -> 1152

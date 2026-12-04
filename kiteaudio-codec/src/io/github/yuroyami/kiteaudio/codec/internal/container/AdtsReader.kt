@@ -299,7 +299,7 @@ internal class AdtsStream(
                     }
                     continue
                 }
-                if (header!!.frameBytes.toLong() > to - at || !MpegStream.framePayloadExists(reader, at, header.frameBytes)) {
+                if (header.frameBytes.toLong() > to - at || !MpegStream.framePayloadExists(reader, at, header.frameBytes)) {
                     if (!reader.options.tolerant) {
                         throw TruncatedStreamException("the final ADTS frame declares ${header.frameBytes} bytes but ends early", at)
                     }

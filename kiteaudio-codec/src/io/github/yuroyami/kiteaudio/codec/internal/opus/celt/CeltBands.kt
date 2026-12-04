@@ -132,9 +132,9 @@ internal class CeltBands(private val range: RangeDecoder) {
             if (lowbandOffset != 0 && (spread != CeltVq.SPREAD_AGGRESSIVE || blocks > 1 || tfChange < 0)) {
                 effectiveLowband = maxOf(0, m * eBands[lowbandOffset] - normOffset - bandN)
                 var foldStart = lowbandOffset
-                while (m * eBands[--foldStart] > effectiveLowband + normOffset) Unit
+                while (m * eBands[--foldStart] > effectiveLowband + normOffset) {}
                 var foldEnd = lowbandOffset - 1
-                while (++foldEnd < i && m * eBands[foldEnd] < effectiveLowband + normOffset + bandN) Unit
+                while (++foldEnd < i && m * eBands[foldEnd] < effectiveLowband + normOffset + bandN) {}
                 xCm = 0
                 yCm = 0
                 var foldI = foldStart

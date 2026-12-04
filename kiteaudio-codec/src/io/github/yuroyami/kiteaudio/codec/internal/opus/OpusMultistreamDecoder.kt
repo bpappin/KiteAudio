@@ -75,7 +75,7 @@ internal class OpusMultistreamDecoder private constructor(
             if (length < 2 * streams - 1) {
                 throw CorruptStreamException("a $length-byte packet cannot hold $streams Opus streams", offset.toLong())
             }
-            val samples = validate(data!!, offset, length)
+            val samples = validate(data, offset, length)
             require(samples <= size) { "a $size-sample buffer cannot hold this $samples-sample packet" }
         }
         var at = offset
@@ -87,7 +87,7 @@ internal class OpusMultistreamDecoder private constructor(
             } else {
                 // Only the last stream is not self-delimited, and it runs to
                 // the end of the packet.
-                if (last) left else OpusPacket.parse(data!!, at, left, selfDelimited = true).length
+                if (last) left else OpusPacket.parse(data, at, left, selfDelimited = true).length
             }
             val decoded = decoders[s].decode(
                 if (conceal) null else data, at, packetLength, buffer, size, decodeFec, softClip,

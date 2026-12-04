@@ -82,7 +82,7 @@ class LoudnessTest {
         val quiet = LoudnessMeter(rate, 2).also { it.add(tone(rate, 2, 10.0, -33.0)); it.finish() }
         val gain = loud.replayGain()!!
         assertEquals(-18.0 - loud.integratedLoudness, gain.trackGainDb!!, 1e-9)
-        assertEquals(-5.0, gain.trackGainDb!!, 0.1)
+        assertEquals(-5.0, gain.trackGainDb, 0.1)
         assertEquals(10.0.pow(-13.0 / 20), gain.trackPeak!!, 0.002)
         val album = LoudnessMeter.albumReplayGain(listOf(loud, quiet))
         // The album is gated as one programme: the quiet track falls below the relative gate.

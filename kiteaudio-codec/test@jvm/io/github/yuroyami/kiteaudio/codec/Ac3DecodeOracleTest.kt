@@ -184,7 +184,7 @@ class Ac3DecodeOracleTest {
             val whole = AudioKodec.decode(bytes).samples
             assertEquals(info.durationFrames, (whole.size / 6).toLong(), "$extension: probed length")
             assertEquals(0L, info.durationFrames!! % 1536, "$extension: whole syncframes")
-            for (target in listOf(0L, 1L, 1535L, 1536L, 50_000L, info.durationFrames!! - 1)) {
+            for (target in listOf(0L, 1L, 1535L, 1536L, 50_000L, info.durationFrames - 1)) {
                 AudioKodec.open(bytes).use { decoder ->
                     assertEquals(target, decoder.seek(target))
                     val frame = decoder.nextFrame()!!

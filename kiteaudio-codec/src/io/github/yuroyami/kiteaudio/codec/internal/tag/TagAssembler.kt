@@ -379,9 +379,9 @@ internal class ReplayGainReader {
         val mixed = track != null && album != null && trackGainIsR128 != albumGainIsR128
         if (mixed) {
             return ReplayGain(
-                trackGainDb = if (trackGainIsR128) track!! + R128_TO_REPLAYGAIN_DB else track,
+                trackGainDb = if (trackGainIsR128) track + R128_TO_REPLAYGAIN_DB else track,
                 trackPeak = trackPeak,
-                albumGainDb = if (albumGainIsR128) album!! + R128_TO_REPLAYGAIN_DB else album,
+                albumGainDb = if (albumGainIsR128) album + R128_TO_REPLAYGAIN_DB else album,
                 albumPeak = albumPeak,
                 isR128 = false,
             )

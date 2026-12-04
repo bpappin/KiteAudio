@@ -70,7 +70,7 @@ class WavPackOracleTest {
             assertTrue(input.contentEquals(reference), "${case.name}: wvunpack gives back what went in")
             if (case.depth == Depth.F32) {
                 val decoded = AudioKodec.decode(bytes)
-                assertEquals(FRAMES, decoded.frames.toInt(), case.name)
+                assertEquals(FRAMES, decoded.frames, case.name)
                 for (i in input.indices) {
                     assertEquals(Float.fromBits(input[i]), decoded.samples[i], "${case.name}: sample $i")
                 }
@@ -114,7 +114,7 @@ class WavPackOracleTest {
             val bytes = wv.readBytes()
             val reference = wvunpack(tools, wv, case)
             val decoded = AudioKodec.decode(bytes)
-            assertEquals(FRAMES, decoded.frames.toInt(), case.name)
+            assertEquals(FRAMES, decoded.frames, case.name)
             assertEquals(null, (AudioKodec.open(bytes).use { it as? IntPcmAccess }), "${case.name}: lossy audio has no exact integers")
             var worst = 0.0
             val scale = 1.0 / (1L shl (case.depth.container - 1))

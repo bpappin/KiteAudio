@@ -222,7 +222,7 @@ class AlacEncodeOracleTest {
         }
         assertTrue(data >= 0 && sizes != null, "the reference CAF has its data and packet table")
         var offset = data
-        return sizes!!.map { size -> caf.copyOfRange(offset, offset + size).also { offset += size } }
+        return sizes.map { size -> caf.copyOfRange(offset, offset + size).also { offset += size } }
     }
 
     /**

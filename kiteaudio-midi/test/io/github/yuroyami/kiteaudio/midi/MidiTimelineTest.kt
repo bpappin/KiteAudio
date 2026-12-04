@@ -28,7 +28,7 @@ class MidiTimelineTest {
         )
         val ticks = timeline.events.map { it.tick }
         assertEquals(ticks.sorted(), ticks, "events must come out in tick order")
-        assertEquals(1, timeline.events.first { it.event is NoteOn && (it.event as NoteOn).key == 64 }.track)
+        assertEquals(1, timeline.events.first { it.event is NoteOn && it.event.key == 64 }.track)
     }
 
     @Test

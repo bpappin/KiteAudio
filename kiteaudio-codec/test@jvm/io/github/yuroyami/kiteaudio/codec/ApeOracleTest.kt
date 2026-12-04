@@ -101,7 +101,7 @@ class ApeOracleTest {
         run(listOf(mac, ape.path, "-t", "Title=Monkey oracle|Artist=AudioKodec"))
         val bytes = ape.readBytes()
         assertEquals("Monkey oracle", AudioKodec.readTags(bytes)[TagField.TITLE])
-        assertEquals(FRAMES, AudioKodec.decode(bytes).frames.toInt())
+        assertEquals(FRAMES, AudioKodec.decode(bytes).frames)
         val damaged = bytes.copyOf()
         damaged[damaged.size / 2] = (damaged[damaged.size / 2].toInt() xor 0x10).toByte()
         assertFailsWith<CorruptStreamException> { AudioKodec.decode(damaged) }

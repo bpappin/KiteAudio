@@ -66,7 +66,7 @@ class MatroskaOracleTest {
             assertTrue(delay != null, "${case.name}: the native audio does not appear in the Matroska decode")
             assertContentEquals(
                 reference.samples,
-                ours.samples.copyOfRange(delay!! * channelCount, delay * channelCount + reference.samples.size),
+                ours.samples.copyOfRange(delay * channelCount, delay * channelCount + reference.samples.size),
                 "${case.name}: samples",
             )
             if (ours.frames != reference.frames) {

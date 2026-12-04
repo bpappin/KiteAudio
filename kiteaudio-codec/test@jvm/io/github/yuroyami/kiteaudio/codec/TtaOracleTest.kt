@@ -113,7 +113,7 @@ class TtaOracleTest {
         run(listOf(ffmpeg(), "-y", "-v", "error", "-i", wav.path, "-c:a", "tta", "-metadata", "title=True oracle", tagged.path))
         val bytes = tagged.readBytes()
         assertEquals("True oracle", AudioKodec.readTags(bytes)[TagField.TITLE])
-        assertEquals(case.frames, AudioKodec.decode(bytes).frames.toInt())
+        assertEquals(case.frames, AudioKodec.decode(bytes).frames)
 
         val damaged = bytes.copyOf()
         damaged[damaged.size / 2] = (damaged[damaged.size / 2].toInt() xor 0x10).toByte()
