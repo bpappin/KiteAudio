@@ -49,7 +49,7 @@ settings:
         among them FLAC, WAV, AIFF, MP3, Ogg Vorbis and Opus, AAC, ALAC, AC-3, Matroska, WavPack and Monkey's Audio.
         Encodes FLAC, WavPack, WAV, AIFF, AU, ALAC, Ogg Vorbis, Ogg Opus and MP3. Reads and edits ID3, APE, Vorbis comment,
         MP4 and RIFF tags with the audio left byte-identical. Names 30 formats by sniffing. Depends on kotlin-stdlib and kiteaudio-core only, and builds
-        for 22 targets.
+        for 21 targets.
 
 # Pin the klib name to "io.github.yuroyami:kiteaudio-codec", the group and artifact name.
 # The committed klib ABI dump records this name. The web test runner finds the test klib
