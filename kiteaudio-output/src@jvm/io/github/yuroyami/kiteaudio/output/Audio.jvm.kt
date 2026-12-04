@@ -161,8 +161,8 @@ internal class JvmAudioOutput(
     }
 
     private fun haltOutput() {
-        runCatching { line.stop() }
-        runCatching { line.flush() }
+        val _ = runCatching { line.stop() }
+        val _ = runCatching { line.flush() }
     }
 
     override fun stop() {
@@ -196,7 +196,7 @@ internal class JvmAudioOutput(
                 Thread.currentThread().interrupt()
             }
         }
-        synchronized(stateLock) { runCatching { line.close() } }
+        synchronized(stateLock) { val _ = runCatching { line.close() } }
     }
 }
 

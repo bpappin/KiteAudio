@@ -120,8 +120,8 @@ internal class JvmAudioInput(
 
     // A stopped line ends a read that blocks, and the flush drops the sound that nothing read.
     private fun haltLine() {
-        runCatching { line.stop() }
-        runCatching { line.flush() }
+        val _ = runCatching { line.stop() }
+        val _ = runCatching { line.flush() }
     }
 
     override fun stop() {
@@ -141,7 +141,7 @@ internal class JvmAudioInput(
     override fun close() {
         synchronized(stateLock) { closed = true }
         stop()
-        synchronized(stateLock) { runCatching { line.close() } }
+        synchronized(stateLock) { val _ = runCatching { line.close() } }
     }
 }
 

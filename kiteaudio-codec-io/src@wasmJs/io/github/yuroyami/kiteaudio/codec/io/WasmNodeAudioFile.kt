@@ -1,8 +1,11 @@
+@file:OptIn(ExperimentalWasmJsInterop::class)
+
 package io.github.yuroyami.kiteaudio.codec.io
 
 import io.github.yuroyami.kiteaudio.codec.UnsupportedFeatureException
 import kotlinx.io.IOException
 import kotlinx.io.files.Path
+import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.JsAny
 
 @JsFun("() => typeof process !== 'undefined' && typeof process.getBuiltinModule === 'function' ? process.getBuiltinModule('fs') : null")

@@ -200,7 +200,7 @@ class MpegCrcOracleTest {
 
     private fun runTool(command: List<String>): Boolean {
         val process = ProcessBuilder(command).redirectErrorStream(true).oracleStart()
-        process.inputStream.bufferedReader().readText()
+        val _ = process.inputStream.bufferedReader().readText()
         assertTrue(process.waitFor(120, TimeUnit.SECONDS), "${command.first()} did not finish")
         return process.exitValue() == 0
     }

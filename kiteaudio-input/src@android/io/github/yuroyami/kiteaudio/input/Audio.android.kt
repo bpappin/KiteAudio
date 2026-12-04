@@ -70,7 +70,9 @@ private class PlatformPcmRecord(private val record: AudioRecord, source: AudioIn
     override fun stop() = record.stop()
 
     override fun release() {
-        for (effect in arrayOf(echoCanceler, noiseSuppressor, gainControl)) runCatching { effect?.release() }
+        for (effect in arrayOf(echoCanceler, noiseSuppressor, gainControl)) {
+            val _ = runCatching { effect?.release() }
+        }
         record.release()
     }
 
@@ -119,7 +121,7 @@ internal class AndroidAudioInput(
                 next.worker.start()
             } catch (problem: Throwable) {
                 next.active = false
-                runCatching { record.stop() }
+                val _ = runCatching { record.stop() }
                 failedGeneration = next
                 failure = problem
             }
@@ -132,7 +134,7 @@ internal class AndroidAudioInput(
 
     private fun pump(current: Generation, callback: AudioCaptureCallback) {
         try {
-            runCatching { record.raiseWorkerPriority() }
+            val _ = runCatching { record.raiseWorkerPriority() }
             val assembler = FrameAssembler(frameSamples) { pcm, frames -> callback.captured(pcm, frames) }
             val samples = ShortArray(READ_SAMPLES)
             val overruns = OverrunMeter(record.bufferSizeInFrames, System::nanoTime)
@@ -159,7 +161,7 @@ internal class AndroidAudioInput(
             deliverInputEvent(onEvent, AudioInputEvent.Failed("the capture callback failed", problem))
         } finally {
             current.active = false
-            synchronized(stateLock) { runCatching { record.stop() } }
+            synchronized(stateLock) { val _ = runCatching { record.stop() } }
             try {
                 deliverInputEvent(onEvent, AudioInputEvent.Stopped)
             } finally {
@@ -179,7 +181,7 @@ internal class AndroidAudioInput(
             generation?.also {
                 it.active = false
                 // A stopped record ends a read that blocks.
-                runCatching { record.stop() }
+                val _ = runCatching { record.stop() }
             }
         } ?: return
         // A call from the worker returns at once, and the worker ends after the callback returns.
@@ -192,7 +194,7 @@ internal class AndroidAudioInput(
     override fun close() {
         val first = synchronized(stateLock) { !closed.also { closed = true } }
         stop()
-        if (first) synchronized(stateLock) { runCatching { record.release() } }
+        if (first) synchronized(stateLock) { val _ = runCatching { record.release() } }
     }
 }
 

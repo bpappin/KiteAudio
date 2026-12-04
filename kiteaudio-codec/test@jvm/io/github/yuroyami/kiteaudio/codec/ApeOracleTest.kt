@@ -71,7 +71,7 @@ class ApeOracleTest {
         run(listOf(mac, wav.path, ape.path, "-c2000"))
         // The reference fails its own seven-channel file's checksums.
         val process = ProcessBuilder(mac, ape.path, back.path, "-d").redirectErrorStream(true).oracleStart()
-        process.inputStream.readBytes()
+        val _ = process.inputStream.readBytes()
         assertTrue(process.waitFor(60, TimeUnit.SECONDS) && process.exitValue() != 0, "mac decodes seven channels after all")
         val failure = assertFailsWith<UnsupportedFeatureException> { AudioKodec.open(ape.readBytes()) }
         assertEquals("Monkey's Audio with seven channels", failure.feature)

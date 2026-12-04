@@ -831,7 +831,7 @@ class OggOracleTest {
     /** Runs a command that is allowed to fail, for optional encoders. */
     private fun tryRun(command: List<String>): Boolean {
         val process = ProcessBuilder(command).redirectErrorStream(true).oracleStart()
-        process.inputStream.bufferedReader().readText()
+        val _ = process.inputStream.bufferedReader().readText()
         if (!process.waitFor(180, TimeUnit.SECONDS)) return false
         return process.exitValue() == 0
     }

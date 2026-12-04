@@ -97,7 +97,7 @@ internal class JvmMidiDevices(
                 }
             } catch (error: Throwable) {
                 if (handle != null) handle?.close() else {
-                    runCatching { transmitter?.close() }
+                    val _ = runCatching { transmitter?.close() }
                     release(held)
                 }
                 throw MidiPortException("could not read from ${port.name}", error)
@@ -130,7 +130,7 @@ internal class JvmMidiDevices(
         try {
             return withContext(Dispatchers.IO) { create().also { created = it } }
         } catch (error: Throwable) {
-            runCatching { created?.close() }
+            val _ = runCatching { created?.close() }
             throw error
         }
     }
@@ -139,7 +139,9 @@ internal class JvmMidiDevices(
         if (!closed.compareAndSet(false, true)) return
         pollJob.cancel()
         val handles = synchronized(lock) { openHandles.toList() }
-        for (handle in handles) runCatching { handle.close() }
+        for (handle in handles) {
+            val _ = runCatching { handle.close() }
+        }
     }
 
     private fun rescan() {
@@ -200,7 +202,7 @@ internal class JvmMidiDevices(
             }
             open.lost = true
             openDevices.remove(open.key)
-            runCatching { open.device.close() }
+            val _ = runCatching { open.device.close() }
         }
     }
 
@@ -238,7 +240,7 @@ internal class JvmMidiDevices(
             open.handles--
             if (open.handles > 0) return
             openDevices.remove(open.key)
-            runCatching { open.device.close() }
+            val _ = runCatching { open.device.close() }
         }
     }
 
@@ -332,7 +334,7 @@ internal class JvmMidiDevices(
                 if (shut) return
                 shut = true
             }
-            runCatching { transmitter.close() }
+            val _ = runCatching { transmitter.close() }
             release(device)
             unregister(this)
         }
@@ -369,7 +371,7 @@ internal class JvmMidiDevices(
 
         override fun close() {
             if (!shut.compareAndSet(false, true)) return
-            runCatching { receiver.close() }
+            val _ = runCatching { receiver.close() }
             release(device)
             unregister(this)
         }

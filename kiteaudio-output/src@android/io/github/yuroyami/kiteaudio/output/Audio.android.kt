@@ -203,8 +203,8 @@ internal class AndroidAudioOutput(
     }
 
     private fun haltOutput() {
-        runCatching { track.pause() }
-        runCatching { track.flush() }
+        val _ = runCatching { track.pause() }
+        val _ = runCatching { track.flush() }
     }
 
     override fun stop() {
@@ -238,7 +238,7 @@ internal class AndroidAudioOutput(
                 Thread.currentThread().interrupt()
             }
         }
-        synchronized(stateLock) { runCatching { track.release() } }
+        synchronized(stateLock) { val _ = runCatching { track.release() } }
     }
 }
 

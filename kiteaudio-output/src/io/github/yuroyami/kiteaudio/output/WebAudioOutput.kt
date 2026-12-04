@@ -660,13 +660,15 @@ internal class WebAudioOutput<H : Any>(
         }
         if (current.rendering) return
         current.ended = true
-        current.timer?.let { runCatching { api.stopTimer(it) } }
+        current.timer?.let { val _ = runCatching { api.stopTimer(it) } }
         current.timer = null
-        current.fallback?.let { runCatching { api.stopTimer(it) } }
+        current.fallback?.let { val _ = runCatching { api.stopTimer(it) } }
         current.fallback = null
-        current.node?.let { runCatching { if (buffers) api.disconnect(it) else api.release(it) } }
+        current.node?.let { val _ = runCatching { if (buffers) api.disconnect(it) else api.release(it) } }
         current.node = null
-        if (!closed) runCatching { api.suspend(context) }
+        if (!closed) {
+            val _ = runCatching { api.suspend(context) }
+        }
         try {
             deliverAudioEvent(onEvent, AudioOutputEvent.Stopped)
         } finally {
@@ -696,6 +698,6 @@ internal class WebAudioOutput<H : Any>(
         if (closed) return
         closed = true
         generation?.let { end(it, null) }
-        runCatching { api.close(context) }
+        val _ = runCatching { api.close(context) }
     }
 }
