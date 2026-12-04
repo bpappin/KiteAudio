@@ -40,5 +40,10 @@ The module asks for no permission and changes no audio setup:
 suppressor. `AudioInputSource.Raw` asks for no processing. `AudioInputEvent.Started` says what the
 platform really turned on. Java Sound on the JVM has no voice processing.
 
+## Send the frames over a network
+
+A frame of 960 samples is one frame of the Opus packet encoder of `kiteaudio-codec`. See
+[Single packets for real time](../encoding.md#single-packets-for-real-time).
+
 The [README of kiteaudio-input](https://github.com/yuroyami/KiteAudio/blob/main/kiteaudio-input/README.md)
 describes the events, the thread rules and the limits of each platform.

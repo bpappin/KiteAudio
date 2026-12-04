@@ -251,6 +251,50 @@ constrained VBR. With constrained VBR the error does not fall from 64 to 96 kbit
 the mono error at 64 kbit/s is 0.72, both as with libopus. A 1 kHz sine at -6 dBFS comes
 back at 41 dB signal to noise at 128 kbit/s, and silence stays below 1e-30.
 
+### Single packets for real time
+
+`OpusPacketEncoder` and `OpusPacketDecoder` code one Opus packet at a time, with no Ogg
+container. Use them for sound that travels over a network in real time, such as a voice
+chat. Both are experimental. They need `@OptIn(ExperimentalKiteAudioApi::class)`, and
+their API can change in any release.
+
+The sender makes one encoder for a stream and encodes each frame into one packet:
+
+```kotlin
+--8<-- "OpusPacketSample.kt:imports"
+
+--8<-- "OpusPacketSample.kt:sender"
+```
+
+The receiver makes one decoder for a stream. It calls `decode` for each packet, in order,
+and `conceal` in place of each packet that did not arrive:
+
+```kotlin
+--8<-- "OpusPacketSample.kt:receiver"
+```
+
+| Option of `OpusPacketEncoder` | Effect |
+|---|---|
+| `channels` | 1 (default) or 2 |
+| `bitrate` | The target in bits per second, 6,000 to 510,000. The default is 32,000 |
+| `frameSamples` | The samples for each channel in one frame: 120, 240, 480 or 960 (default), which is 2.5, 5, 10 or 20 ms |
+| `complexity` | The analysis effort, from 0 (the least processor time) to 10 (default, the best quality) |
+| `vbr` | `true` (default) lets the packet size follow the sound. `false` gives every packet the same size |
+
+- The encoder takes Float32 samples at 48 kHz. It does not resample.
+- A packet is at most `OpusPacketEncoder.MAX_PACKET_BYTES` (1275) bytes long.
+- The encoder uses the same music mode (CELT) as the file encoder above. The decoder
+  reads every Opus mode, so it also decodes the packets of other Opus encoders.
+- `OpusPacketDecoder` gives 8, 12, 16, 24 or 48 kHz, in mono or stereo.
+- `conceal` continues the last sound and fades it out. Call `reset` before the first
+  packet of a new stream.
+- One encoder or decoder holds the state of one stream. Neither is thread safe.
+- The packets carry no sequence number and no time. Your transport adds them, for
+  example as RTP does.
+
+[Record from the microphone](tasks/record-audio.md) gives frames of the right size for
+the encoder.
+
 ## MP3
 
 ```kotlin
