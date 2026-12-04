@@ -280,7 +280,7 @@ internal class IosAudioInput(
         try {
             deliverInputEvent(onEvent, AudioInputEvent.Stopped)
         } finally {
-            generation.compareAndSet(current, null)
+            val _ = generation.compareAndSet(current, null)
         }
     }
 

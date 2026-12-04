@@ -202,7 +202,7 @@ internal class AppleAudioOutput(
                 }
             }
             val watch = StableRef.create(RunningWatch(this, next))
-            listenerRefs.fetchAndAdd(1)
+            val _ = listenerRefs.fetchAndAdd(1)
             next.listener = watch
             val listening = driver.addRunningListener(queue, runningChanged, watch.asCPointer())
             if (listening != 0) {
@@ -444,7 +444,7 @@ internal class AppleAudioOutput(
                 current.released.store(true)
                 dispatch_async(renderQueue) {
                     try { inCallback { deliverAudioEvent(onEvent, AudioOutputEvent.Stopped) } }
-                    finally { generation.compareAndSet(current, null) }
+                    finally { val _ = generation.compareAndSet(current, null) }
                 }
                 return
             }
@@ -464,7 +464,7 @@ internal class AppleAudioOutput(
             current.listener?.let { listener ->
                 current.listener = null
                 listener.dispose()
-                listenerRefs.fetchAndAdd(-1)
+                val _ = listenerRefs.fetchAndAdd(-1)
             }
             if (stopStatus != 0 && !current.queueInvalid) {
                 dispatch_async(renderQueue) {
@@ -476,7 +476,7 @@ internal class AppleAudioOutput(
         current.released.store(true)
         dispatch_async(renderQueue) {
             try { inCallback { deliverAudioEvent(onEvent, AudioOutputEvent.Stopped) } }
-            finally { generation.compareAndSet(current, null) }
+            finally { val _ = generation.compareAndSet(current, null) }
         }
     }
 

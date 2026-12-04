@@ -59,7 +59,7 @@ class AppleAudioOutputTest {
                     out[i * 2 + 1] = value
                     phase += 2.0 * PI * 440.0 / format.sampleRate
                 }
-                blocks.fetchAndAdd(1)
+                val _ = blocks.fetchAndAdd(1)
                 frames
             }
 
@@ -89,7 +89,7 @@ class AppleAudioOutputTest {
         val output = openAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), bufferFrames = 256)
         try {
             output.start { out, frames ->
-                blocks.fetchAndAdd(1)
+                val _ = blocks.fetchAndAdd(1)
                 for (i in 0 until frames * 2) out[i] = 0f
                 frames
             }
@@ -142,7 +142,7 @@ class AppleAudioOutputTest {
                     out[i * 2 + 1] = value
                     phase += 2.0 * PI * 440.0 / 48_000
                 }
-                blocks.fetchAndAdd(1)
+                val _ = blocks.fetchAndAdd(1)
                 frames
             }
             // A busy machine may be slow to pull, so allow three seconds.
@@ -190,7 +190,7 @@ class AppleAudioOutputTest {
         val driver = RecordingDriver()
         val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 512, { events.append(it) }, driver)
         try {
-            output.start { out, frames -> out.fill(0f); blocks.fetchAndAdd(1); frames }
+            output.start { out, frames -> out.fill(0f); val _ = blocks.fetchAndAdd(1); frames }
             awaitTrue("the queue never pulled") { blocks.load() >= 6 }
             // The real IsRunning listener of AudioQueue must see this stop, as it sees one by the system.
             assertEquals(0, AudioQueueStop(driver.queue, true))
@@ -205,7 +205,7 @@ class AppleAudioOutputTest {
             // The app starts it again, and the new queue pulls.
             usleep(50_000u)
             val before = blocks.load()
-            output.start { out, frames -> out.fill(0f); blocks.fetchAndAdd(1); frames }
+            output.start { out, frames -> out.fill(0f); val _ = blocks.fetchAndAdd(1); frames }
             assertTrue(output.isRunning)
             awaitTrue("the restarted queue never pulled") { blocks.load() >= before + 6 }
         } finally {
@@ -262,7 +262,7 @@ class AppleAudioOutputTest {
         val blocks = AtomicInt(0)
         val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 512, { events.append(it) })
         try {
-            output.start { out, frames -> out.fill(0f); blocks.fetchAndAdd(1); frames }
+            output.start { out, frames -> out.fill(0f); val _ = blocks.fetchAndAdd(1); frames }
             awaitTrue("the queue never pulled") { blocks.load() >= 6 }
             // The queue reports running after a start. That must not read as a loss.
             assertTrue(output.isRunning)

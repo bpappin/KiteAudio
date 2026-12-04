@@ -108,7 +108,7 @@ class AppleAudioOutputRegressionTest {
                 hook()
                 return KAUDIO_QUEUE_ERR_ENQUEUE_DURING_RESET
             }
-            enqueues.fetchAndAdd(1)
+            val _ = enqueues.fetchAndAdd(1)
             if (rejectEnqueue.load()) return -1
             val data = buffer.pointed.mAudioData!!.reinterpret<ShortVar>()
             val samples = List((buffer.pointed.mAudioDataByteSize / 2u).toInt()) { data[it] }
@@ -116,11 +116,11 @@ class AppleAudioOutputRegressionTest {
             return 0
         }
         // Like AudioQueue, a start and a stop each report the new running state to the listener.
-        override fun start(queue: AudioQueueRef): Int { starts.fetchAndAdd(1); running.store(true); postRunningChange(); return 0 }
+        override fun start(queue: AudioQueueRef): Int { val _ = starts.fetchAndAdd(1); running.store(true); postRunningChange(); return 0 }
         override fun stop(queue: AudioQueueRef): Int { running.store(false); postRunningChange(); return 0 }
         override fun addRunningListener(queue: AudioQueueRef, listener: AudioQueuePropertyListenerProc, userData: COpaquePointer): Int {
             dispatch_sync(systemQueue) { this.listener = listener; listenerData = userData }
-            listenersAdded.fetchAndAdd(1)
+            val _ = listenersAdded.fetchAndAdd(1)
             return 0
         }
         override fun removeRunningListener(queue: AudioQueueRef, listener: AudioQueuePropertyListenerProc, userData: COpaquePointer): Int {
@@ -129,12 +129,12 @@ class AppleAudioOutputRegressionTest {
                 this.listener = null
                 listenerData = null
             }
-            listenersRemoved.fetchAndAdd(1)
+            val _ = listenersRemoved.fetchAndAdd(1)
             return 0
         }
         override fun isRunning(queue: AudioQueueRef): Boolean? = running.load()
         override fun currentTime(queue: AudioQueueRef, stamp: CPointer<AudioTimeStamp>): Int {
-            clockReads.fetchAndAdd(1)
+            val _ = clockReads.fetchAndAdd(1)
             stamp.pointed.mSampleTime = sampleTime
             stamp.pointed.mFlags = clockFlags
             return clockStatus
@@ -142,7 +142,7 @@ class AppleAudioOutputRegressionTest {
         override fun dispose(queue: AudioQueueRef): Int {
             // A synchronous AudioQueue disposal returns after its last listener call.
             dispatch_sync(systemQueue) { }
-            disposals.fetchAndAdd(1)
+            val _ = disposals.fetchAndAdd(1)
             if (!disposalCheck()) lifetimeViolation.store(true)
             if (rejectDispose.load()) return -1
             buffers.forEach { buffer ->
@@ -251,7 +251,7 @@ class AppleAudioOutputRegressionTest {
         for (position in 0..2) {
             val driver = Driver().apply { allocationFailure = position }
             val failures = AtomicInt(0)
-            val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, { if (it is AudioOutputEvent.Failed) failures.fetchAndAdd(1) }, driver)
+            val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, { if (it is AudioOutputEvent.Failed) { val _ = failures.fetchAndAdd(1) } }, driver)
             try {
                 output.start { _, frames -> frames }
                 await { driver.disposed.load() }
@@ -270,7 +270,7 @@ class AppleAudioOutputRegressionTest {
             val driver = Driver()
             val failures = AtomicInt(0)
             driver.rejectEnqueue.store(duringPriming)
-            val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, { if (it is AudioOutputEvent.Failed) failures.fetchAndAdd(1) }, driver)
+            val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, { if (it is AudioOutputEvent.Failed) { val _ = failures.fetchAndAdd(1) } }, driver)
             try {
                 output.start { _, frames -> frames }
                 if (!duringPriming) {
@@ -293,7 +293,7 @@ class AppleAudioOutputRegressionTest {
         driver.rejectDispose.store(true)
         val failures = AtomicInt(0)
         val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, {
-            if (it is AudioOutputEvent.Failed) failures.fetchAndAdd(1)
+            if (it is AudioOutputEvent.Failed) { val _ = failures.fetchAndAdd(1) }
         }, driver)
         output.start { _, frames -> frames }
         output.stop()
@@ -314,7 +314,7 @@ class AppleAudioOutputRegressionTest {
         val failures = AtomicInt(0)
         lateinit var output: AudioOutput
         output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, {
-            if (it is AudioOutputEvent.Failed) { failures.fetchAndAdd(1); output.close() }
+            if (it is AudioOutputEvent.Failed) { val _ = failures.fetchAndAdd(1); output.close() }
         }, driver)
         output.start { _, frames -> frames }
         output.stop()
@@ -346,11 +346,11 @@ class AppleAudioOutputRegressionTest {
         val oldCalls = AtomicInt(0)
         val newCalls = AtomicInt(0)
         val output = AppleAudioOutput(AudioFormat(48_000, ChannelLayout.STEREO), 4, {}, driver)
-        output.start { _, frames -> oldCalls.fetchAndAdd(1); frames }
+        output.start { _, frames -> val _ = oldCalls.fetchAndAdd(1); frames }
         output.stop()
         await { driver.disposed.load() }
         driver.flushCallbacks()
-        output.start { _, frames -> newCalls.fetchAndAdd(1); frames }
+        output.start { _, frames -> val _ = newCalls.fetchAndAdd(1); frames }
         assertTrue(output.isRunning)
         driver.fireAsync()
         await { newCalls.load() >= 4 }
@@ -453,7 +453,7 @@ class AppleAudioOutputRegressionTest {
             driver.stopRunning()
             await { events.stops == 1 }
             settle(output, driver)
-            output.start { _, frames -> calls.fetchAndAdd(1); frames }
+            output.start { _, frames -> val _ = calls.fetchAndAdd(1); frames }
             assertTrue(output.isRunning)
             driver.fireAsync()
             await { calls.load() >= 4 }
@@ -533,7 +533,7 @@ class AppleAudioOutputRegressionTest {
                 assertTrue(driver.disposed.load())
                 assertEquals(0, output.openListenerRefs)
 
-                output.start { _, frames -> calls.fetchAndAdd(1); frames }
+                output.start { _, frames -> val _ = calls.fetchAndAdd(1); frames }
                 assertTrue(output.isRunning, "$notice")
                 driver.fireAsync()
                 await { calls.load() >= 4 }
@@ -617,8 +617,8 @@ class AppleAudioOutputRegressionTest {
         val watches = AtomicInt(0)
         val unwatches = AtomicInt(0)
         val output = AppleAudioOutput(stereo, 4, events::add, driver) {
-            watches.fetchAndAdd(1)
-            val stopWatching: () -> Unit = { unwatches.fetchAndAdd(1) }
+            val _ = watches.fetchAndAdd(1)
+            val stopWatching: () -> Unit = { val _ = unwatches.fetchAndAdd(1) }
             stopWatching
         }
         assertEquals(0, watches.load())
@@ -912,7 +912,7 @@ class AppleAudioOutputRegressionTest {
         val events = Events()
         val renders = AtomicInt(0)
         val output = AppleAudioOutput(stereo, 4, events::add, driver)
-        output.start { _, frames -> renders.fetchAndAdd(1); frames }
+        output.start { _, frames -> val _ = renders.fetchAndAdd(1); frames }
         settle(output, driver)
         output.stop()
         fire(driver, 1)
