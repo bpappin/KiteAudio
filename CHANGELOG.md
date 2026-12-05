@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0
+## 0.4.0 - 2026-12-05
 
 KiteAudio 0.4.0 adds two experimental parts for sound that travels over a network in real
 time, such as a voice chat: a module that records the microphone, and an Opus codec for
